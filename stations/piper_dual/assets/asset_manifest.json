@@ -1,0 +1,190 @@
+{
+  "schema": "inspatio.assets/v2",
+  "provenance": {
+    "source": "InSpatio dual-arm PiPER collection workcell. See NOTICE for third-party components."
+  },
+  "scenes": {
+    "workcell_sh": {
+      "usd": "assets/scenes/workcell_sh/scene.usdc",
+      "mounts": "assets/scenes/workcell_sh/mounts.json",
+      "table_top_z_m": -0.00015000000000000083,
+      "table_bounds_m": [
+        [
+          -0.5961092691375893,
+          -0.6580690687707521,
+          -0.03015
+        ],
+        [
+          0.6325273995307614,
+          0.6285757411738314,
+          -0.00015000000000000083
+        ]
+      ],
+      "left_wall_x_m": -0.499,
+      "backdrop_y_m": 0.5349,
+      "table_textures": "assets/scenes/workcell_sh/table_textures"
+    }
+  },
+  "robots": {
+    "piper_dual": {
+      "usd": "assets/robots/piper_dual/robot.usdc",
+      "kinematics": "assets/robots/piper_dual/kinematics",
+      "calibration": "assets/robots/piper_dual/calibration"
+    }
+  },
+  "objects": {},
+  "containers": {
+    "basket_shallow": {
+      "usd": "assets/objects/basket/shallow.usdc",
+      "default_pose": [
+        [
+          0.9984683963378935,
+          0.05532505322577765,
+          0.0,
+          0.08036196822934069
+        ],
+        [
+          -0.05532505322577765,
+          0.9984683963378935,
+          0.0,
+          -0.1280379341468145
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0003499999999999992
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "inner_half_extent_m": [
+        0.1193,
+        0.0793
+      ],
+      "outer_half_extent_m": [
+        0.1275,
+        0.0875
+      ],
+      "wall_thickness_m": 0.0085,
+      "rim_height_m": 0.095,
+      "floor_top_m": 0.0024,
+      "geometry_source": "Measured from the basket collision shapes and visual bounds. The planning thickness includes a clearance margin.",
+      "mass_kg": 0.25
+    }
+  },
+  "files": [
+    {
+      "path": "assets/objects/basket/shallow.usdc",
+      "sha256": "9f182d3d77bed8e393b0c8e1e1a2978895d1c5e8a76af49092c314f3e9673ac2"
+    },
+    {
+      "path": "assets/robots/piper_dual/calibration/actuator_response.json",
+      "sha256": "cc5b0cc5cb70d2f7bc540c396d9460f5134ab324a56bf27a26e7ced3ab1703c7"
+    },
+    {
+      "path": "assets/robots/piper_dual/calibration/camera_rig.json",
+      "sha256": "a5c8525d85706e95f1d94a74bcb66c5a8d410e1d3e49fdc826f677b1b7fed3f0"
+    },
+    {
+      "path": "assets/robots/piper_dual/calibration/robot_constraints.json",
+      "sha256": "cd9e5e2646c3d066e26fb2c096e12b0a78f17543a4d618e6f973c803a2e3fc6c"
+    },
+    {
+      "path": "assets/robots/piper_dual/calibration/tool_frames.json",
+      "sha256": "848e019372c961d0139dc2bf6c8eb0765a5d679e1f2d4f6f3213cb8bd7a9184c"
+    },
+    {
+      "path": "assets/robots/piper_dual/kinematics/gripper_collision.json",
+      "sha256": "d8d5622748b9dd6b4a87f6b1bd25ca6a83fc3884801fa426fbae132359ad7216"
+    },
+    {
+      "path": "assets/robots/piper_dual/kinematics/left.urdf",
+      "sha256": "bd8ef2c31abd3437d2b8bb1be171b6ed12dde7f6c8abfdd29454669322739e35"
+    },
+    {
+      "path": "assets/robots/piper_dual/kinematics/right.urdf",
+      "sha256": "d9adf270a001ae1fc3af5916d24e8a4e043d0f25ad8095b03de75c3f8bb7a69f"
+    },
+    {
+      "path": "assets/robots/piper_dual/kinematics/robot.json",
+      "sha256": "8989e831e06d804901e98eb8c8ade696161ebcf0a74da47f9c2639532021ddfa"
+    },
+    {
+      "path": "assets/robots/piper_dual/licenses/AGILEX_LICENSE.txt",
+      "sha256": "247944c63de1573653722ba784f96123da267105b7b48577e0c8826a24b809f6"
+    },
+    {
+      "path": "assets/robots/piper_dual/licenses/AGX_ARM_SIM_LICENSE.txt",
+      "sha256": "247944c63de1573653722ba784f96123da267105b7b48577e0c8826a24b809f6"
+    },
+    {
+      "path": "assets/robots/piper_dual/licenses/REALSENSE_LICENSE.txt",
+      "sha256": "4768375d59d5088deea10aae9c49792a376f7bf3bae8b01563f202eb7df4e152"
+    },
+    {
+      "path": "assets/robots/piper_dual/robot.usdc",
+      "sha256": "178b070c8e741fcf262490a7bbe4b2e6bba8935ee25cfc6c4cff49bec625a24b"
+    },
+    {
+      "path": "assets/scenes/workcell_sh/mount_piper_dual.usda",
+      "sha256": "5ccc11e301b2aa0c3cc3ebd6a3ab391d6949b5795a65807924fcc42831b3515f"
+    },
+    {
+      "path": "assets/scenes/workcell_sh/mounts.json",
+      "sha256": "b8cb390e9086ea71eed8310339aa8fbfa3eeca401e45a8e0f39191473cbb7656"
+    },
+    {
+      "path": "assets/scenes/workcell_sh/scene.usdc",
+      "sha256": "f0f92462dae1891eb2a8b3883392f2947805c3c8ab700540e221279371a91425"
+    },
+    {
+      "path": "assets/scenes/workcell_sh/table_textures/catalog.json",
+      "sha256": "be0e6f0245301c68408bd04b445279525c37867d06982edafdfb60900ae7b93a"
+    },
+    {
+      "path": "assets/scenes/workcell_sh/table_textures/gray_laminate.png",
+      "sha256": "424ed0dd3a86d4492389d3bdc2873627d6a549c78d01ce2aa9cc86dca881e23c"
+    },
+    {
+      "path": "assets/scenes/workcell_sh/table_textures/natural_maple.png",
+      "sha256": "64674ba6cbf7b61a1186d85e9c550f3624ed652637bcbf332408e0eda3498034"
+    },
+    {
+      "path": "assets/scenes/workcell_sh/table_textures/pale_slate.png",
+      "sha256": "33c5666a1d222f9344ec08e56ea126e0678216bc7c1d3db3c32af1f791ab2e95"
+    },
+    {
+      "path": "assets/scenes/workcell_sh/table_textures/sand_composite.png",
+      "sha256": "8453d6ced16f6384ca22f88018d36143b5cdcdc149e2d71f4888d56ceec58378"
+    },
+    {
+      "path": "assets/scenes/workcell_sh/table_textures/soft_gray.png",
+      "sha256": "29a4925140e293c8de325bf7560b7c5f076e32f24953b0d032d590c6fbce3a0f"
+    },
+    {
+      "path": "assets/scenes/workcell_sh/table_textures/white_oak.png",
+      "sha256": "753caa0cff41cbfb3a4d24d54fccbc0ea915959fe65cff9c2228a3a5f1317a4a"
+    },
+    {
+      "path": "assets/textures/scene/2625ba8401b3_wood_compensated_v5.png",
+      "sha256": "2625ba8401b34c10d9558a04f86d904e6dab19e0d2442430666a324751bc6d83"
+    },
+    {
+      "path": "assets/textures/wood/427218b44f96_427218b44f96769dad21.png",
+      "sha256": "427218b44f96769dad214b25431a2c8487f086bd623b33758c175f06c6f15a01"
+    },
+    {
+      "path": "assets/textures/wood/6a1944182fa1_6a1944182fa15b8b67d6.png",
+      "sha256": "6a1944182fa15b8b67d6e935d55d74c20feefb758ed97723e7ae03846889efab"
+    },
+    {
+      "path": "assets/textures/wood/8b80cf7f0097_8b80cf7f0097069c1020.png",
+      "sha256": "8b80cf7f0097069c10202ef487480b9111b80a0908b30f58c0a14d16a232f17d"
+    }
+  ]
+}

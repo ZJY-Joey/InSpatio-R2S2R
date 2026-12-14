@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!-- Test fixture: a six-joint arm with a wrist camera frame, kinematically like the AgileX PiPER
+     with its D435 mount. Joint frames are rounded from the MIT-licensed agx_arm_description;
+     no meshes, no inertia. Not the vendor file: real runs read that one from its own path. -->
+<robot name="piper_like_d435">
+  <link name="world"/>
+  <link name="base_link"/>
+  <link name="link1"/>
+  <link name="link2"/>
+  <link name="link3"/>
+  <link name="link4"/>
+  <link name="link5"/>
+  <link name="link6"/>
+  <link name="gripper_base"/>
+  <link name="camera_stand_link"/>
+  <link name="d435_camera_link"/>
+  <link name="camera_bottom_screw_frame"/>
+  <link name="camera_link"/>
+  <joint name="world_to_base_link" type="fixed">
+    <parent link="world"/><child link="base_link"/><origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/><child link="link1"/><origin xyz="0 0 0.123" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/><limit lower="-2.618" upper="2.618" effort="10" velocity="5"/>
+  </joint>
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/><child link="link2"/><origin xyz="0 0 0" rpy="1.5708 -0.1358 -3.1416"/>
+    <axis xyz="0 0 1"/><limit lower="0" upper="3.1416" effort="10" velocity="5"/>
+  </joint>
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/><child link="link3"/><origin xyz="0.285 0 0" rpy="0 0 -1.7938"/>
+    <axis xyz="0 0 1"/><limit lower="-2.967" upper="0" effort="10" velocity="5"/>
+  </joint>
+  <joint name="joint4" type="revolute">
+    <parent link="link3"/><child link="link4"/><origin xyz="-0.022 -0.251 0" rpy="1.5708 0 0"/>
+    <axis xyz="0 0 1"/><limit lower="-1.745" upper="1.745" effort="10" velocity="5"/>
+  </joint>
+  <joint name="joint5" type="revolute">
+    <parent link="link4"/><child link="link5"/><origin xyz="0 0 0" rpy="-1.5708 0 0"/>
+    <axis xyz="0 0 1"/><limit lower="-1.222" upper="1.222" effort="10" velocity="5"/>
+  </joint>
+  <joint name="joint6" type="revolute">
+    <parent link="link5"/><child link="link6"/><origin xyz="0 -0.091 0" rpy="1.5708 0 0"/>
+    <axis xyz="0 0 1"/><limit lower="-2.094" upper="2.094" effort="10" velocity="5"/>
+  </joint>
+  <joint name="gripper_base_joint" type="fixed">
+    <parent link="link6"/><child link="gripper_base"/><origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="camera_stand_joint" type="fixed">
+    <parent link="gripper_base"/><child link="camera_stand_link"/><origin xyz="-0.034 0 0.022" rpy="0 0 0"/>
+  </joint>
+  <joint name="d435_camera_joint" type="fixed">
+    <parent link="camera_stand_link"/><child link="d435_camera_link"/><origin xyz="-0.031 -0.028 0.002" rpy="0 -1.22 0"/>
+  </joint>
+  <joint name="camera_joint" type="fixed">
+    <parent link="d435_camera_link"/><child link="camera_bottom_screw_frame"/><origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="camera_link_joint" type="fixed">
+    <parent link="camera_bottom_screw_frame"/><child link="camera_link"/><origin xyz="0.011 0.018 0.013" rpy="0 0 0"/>
+  </joint>
+</robot>

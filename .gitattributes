@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+*.usdc binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.parquet binary
+*.safetensors binary
+docs/InSpatio-R2S2R.pdf binary

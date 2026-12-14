@@ -1,0 +1,34 @@
+# Template, not a station: the camera serials below are placeholders.
+# The real bindings live in camera_bindings.local.yaml next to this file (git ignores it):
+# copy this file there and fill in the serial printed on each camera (or reported by
+# `rs-enumerate-devices`). The camera publisher and the station start script read
+# camera_bindings.local.yaml when it exists.
+# The ROS2 camera publisher binds by serial, never by USB enumeration order.
+schema_version: 1
+cameras:
+  front:
+    serial: "REPLACE_ME_FRONT"
+    model: Intel RealSense D435
+  left_wrist:
+    serial: "REPLACE_ME_LEFT_WRIST"
+    model: Intel RealSense D435
+  right_wrist:
+    serial: "REPLACE_ME_RIGHT_WRIST"
+    model: Intel RealSense D435
+requested_streams:
+  width: 640
+  height: 480
+  fps: 30
+  color_format: bgr8
+  depth_format: z16
+  align_depth_to_color: false
+# Fixed RGB exposure, applied in this order before streaming and read back.
+# White balance stays automatic. Keys are pyrealsense2 option names; exposure
+# is in units of 100 us. The station lights ripple at 100 Hz (50 Hz mains), so
+# the exposure must be a whole multiple of 10 ms: 15 ms gave a 10 Hz flicker on
+# all three cameras, 20 ms does not. Delete color_controls for auto exposure.
+light_flicker_hz: 100
+color_controls:
+  enable_auto_exposure: 0
+  exposure: 200
+  gain: 64

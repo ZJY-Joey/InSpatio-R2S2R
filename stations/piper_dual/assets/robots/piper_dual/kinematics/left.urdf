@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="piper_left">
+  <link name="base_link" />
+  <link name="link1" />
+  <link name="link2" />
+  <link name="link3" />
+  <link name="link4" />
+  <link name="link5" />
+  <link name="link6" />
+  <link name="flange_link" />
+  <link name="gripper_base" />
+  <link name="camera_stand_link" />
+  <link name="camera_link" />
+  <link name="gripper_link1" />
+  <link name="gripper_link2" />
+  <joint name="joint1" type="revolute">
+    <parent link="base_link" />
+    <child link="link1" />
+    <origin xyz="0.0 0.0 0.12300000339746475" rpy="0.0 0.0 0.0" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-2.6179936116753852" upper="2.6179936116753852" effort="100" velocity="5" />
+  </joint>
+  <joint name="joint2" type="revolute">
+    <parent link="link1" />
+    <child link="link2" />
+    <origin xyz="0.0 0.0 0.0" rpy="1.5707962321743336 -0.13578658704547997 -3.141592504581726" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="0.0" upper="3.1415923872736844" effort="100" velocity="5" />
+  </joint>
+  <joint name="joint3" type="revolute">
+    <parent link="link2" />
+    <child link="link3" />
+    <origin xyz="0.2850300073623657 0.0 0.0" rpy="0.0 0.0 -1.79384935188597" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-2.967059462074251" upper="0.0" effort="100" velocity="5" />
+  </joint>
+  <joint name="joint4" type="revolute">
+    <parent link="link3" />
+    <child link="link4" />
+    <origin xyz="-0.021980000659823418 -0.25075000524520874 0.0" rpy="1.5707962425012016 0.0 0.0" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-1.7453289856782206" upper="1.7453289856782206" effort="100" velocity="5" />
+  </joint>
+  <joint name="joint5" type="revolute">
+    <parent link="link4" />
+    <child link="link5" />
+    <origin xyz="0.0 0.0 0.0" rpy="-1.5707962425012016 0.0 0.0" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-1.2217303432379762" upper="1.2217303432379762" effort="100" velocity="5" />
+  </joint>
+  <joint name="joint6" type="revolute">
+    <parent link="link5" />
+    <child link="link6" />
+    <origin xyz="8.825900295050815e-05 -0.09099999815225601 0.0" rpy="1.5707962425012016 0.0 0.0" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-2.0943951023931953" upper="2.0943951023931953" effort="100" velocity="5" />
+  </joint>
+  <joint name="flange_joint" type="fixed">
+    <parent link="link6" />
+    <child link="flange_link" />
+    <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+  </joint>
+  <joint name="gripper_base_joint" type="fixed">
+    <parent link="flange_link" />
+    <child link="gripper_base" />
+    <origin xyz="0.0 0.0 0.0044999998062849045" rpy="0.0 0.0 0.0" />
+  </joint>
+  <joint name="camera_stand_joint" type="fixed">
+    <parent link="gripper_base" />
+    <child link="camera_stand_link" />
+    <origin xyz="-0.03400000184774399 -0.0010000000474974513 0.02199999988079071" rpy="0.0 0.0 0.0" />
+  </joint>
+  <joint name="camera_link_joint" type="fixed">
+    <parent link="camera_stand_link" />
+    <child link="camera_link" />
+    <origin xyz="-0.03909609466791153 -0.010499998927116394 0.016050025820732117" rpy="0.0 -1.2199999775514345 0.0" />
+  </joint>
+  <joint name="gripper_joint1" type="prismatic">
+    <parent link="gripper_base" />
+    <child link="gripper_link1" />
+    <origin xyz="0.0 0.0 0.1379999965429306" rpy="1.5707963267948966 0.0 0.0" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="0.0" upper="0.05000000074505806" effort="100" velocity="5" />
+  </joint>
+  <joint name="gripper_joint2" type="prismatic">
+    <parent link="gripper_base" />
+    <child link="gripper_link2" />
+    <origin xyz="0.0 0.0 0.1379999965429306" rpy="1.5707963267948966 0.0 -3.141592599999999" />
+    <axis xyz="0.0 0.0 -1.0" />
+    <limit lower="-0.05000000074505806" upper="0.0" effort="100" velocity="5" />
+  </joint>
+</robot>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 838 292" width="838" height="292" role="img" aria-labelledby="title desc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title id="title">How InSpatio-R2S2R works</title>
+<desc id="desc">A real workcell goes through five stages. Real2Sim produces a world package, Collect a LeRobot v2.1 dataset, Train a policy package, Serve a policy endpoint, and Deploy runs the policy on the real robot. Code-as-Policy and evaluation in simulation are optional paths.</desc>
+<style>
+@media (prefers-color-scheme: dark) {
+  .fg { fill: #f0f6fc; }
+  .mu { fill: #9198a1; }
+  .card { fill: #656c76; fill-opacity: 0.16; stroke: #3d444d; }
+  .inset { fill: #0d1117; stroke: #3d444d; }
+  .outline { stroke: #3d444d; }
+  .dash { stroke: #9198a1; }
+  .start { fill: #ff7b6e; }
+  .end { fill: #2fd8a0; }
+}
+</style>
+<defs>
+<linearGradient id="rail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="838" y2="0">
+<stop offset="0" stop-color="#ff5c4d"/>
+<stop offset="0.34" stop-color="#8b5cff"/>
+<stop offset="0.67" stop-color="#1aa4ff"/>
+<stop offset="1" stop-color="#11c98b"/>
+</linearGradient>
+</defs>
+<text class="start" x="1" y="14" font-size="10" font-weight="600" letter-spacing="1.3" fill="#d1382a">REAL WORKCELL</text>
+<text class="end" x="837" y="14" font-size="10" font-weight="600" letter-spacing="1.3" fill="#0a8a5f" text-anchor="end">REAL ROBOT</text>
+<g stroke="url(#rail)" stroke-width="1.75" stroke-linecap="round" fill="none">
+<path d="M6 40H107"/>
+<path d="M102.5 36L107 40L102.5 44"/>
+<path d="M221 40H279"/>
+<path d="M274.5 36L279 40L274.5 44"/>
+<path d="M389 40H445"/>
+<path d="M440.5 36L445 40L440.5 44"/>
+<path d="M563 40H612"/>
+<path d="M607.5 36L612 40L607.5 44"/>
+<path d="M736 40H829"/>
+<path d="M824.5 36L829 40L824.5 44"/>
+<path d="M79 46V66" stroke-width="1.25"/>
+<path d="M249 46V66" stroke-width="1.25"/>
+<path d="M419 46V66" stroke-width="1.25"/>
+<path d="M589 46V66" stroke-width="1.25"/>
+<path d="M759 46V66" stroke-width="1.25"/>
+</g>
+<circle cx="6" cy="40" r="4" fill="#ff5c4d"/>
+<g fill="url(#rail)">
+<circle cx="79" cy="40" r="4"/>
+<circle cx="249" cy="40" r="4"/>
+<circle cx="419" cy="40" r="4"/>
+<circle cx="589" cy="40" r="4"/>
+<circle cx="759" cy="40" r="4"/>
+</g>
+<rect x="114" y="28" width="100" height="24" rx="12" fill="none" stroke="url(#rail)" stroke-width="1.25"/>
+<text class="fg" x="164" y="43.8" font-size="10.5" font-weight="500" fill="#1f2328" text-anchor="middle">World package</text>
+<rect x="286" y="28" width="96" height="24" rx="12" fill="none" stroke="url(#rail)" stroke-width="1.25"/>
+<text class="fg" x="334" y="43.8" font-size="10.5" font-weight="500" fill="#1f2328" text-anchor="middle">LeRobot v2.1</text>
+<rect x="452" y="28" width="104" height="24" rx="12" fill="none" stroke="url(#rail)" stroke-width="1.25"/>
+<text class="fg" x="504" y="43.8" font-size="10.5" font-weight="500" fill="#1f2328" text-anchor="middle">Policy package</text>
+<rect x="619" y="28" width="110" height="24" rx="12" fill="none" stroke="url(#rail)" stroke-width="1.25"/>
+<text class="fg" x="674" y="43.8" font-size="10.5" font-weight="500" fill="#1f2328" text-anchor="middle">Policy endpoint</text>
+<rect class="card" x="1" y="66" width="156" height="124" rx="10" fill="#818b98" fill-opacity="0.08" stroke="#d1d9e0"/>
+<circle cx="24" cy="90" r="11" fill="none" stroke="url(#rail)" stroke-width="1.5"/>
+<text class="fg" x="24" y="94.3" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle">1</text>
+<text class="fg" x="44" y="95" font-size="14.5" font-weight="600" fill="#1f2328">Real2Sim</text>
+<rect class="inset" x="11" y="110" width="136" height="44" rx="6" fill="#ffffff" stroke="#d1d9e0" stroke-opacity="0.7"/>
+<text class="fg" x="20" y="128" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#1f2328"><tspan class="mu" fill="#59636e">r2s2r </tspan>piper</text>
+<text class="fg" x="20" y="144" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#1f2328"><tspan class="mu" fill="#59636e">r2s2r </tspan>world</text>
+<circle class="mu" cx="15.5" cy="171.5" r="2.5" fill="#59636e"/>
+<text class="mu" x="24" y="175" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#59636e">DESKTOP</text>
+<rect class="card" x="171" y="66" width="156" height="124" rx="10" fill="#818b98" fill-opacity="0.08" stroke="#d1d9e0"/>
+<circle cx="194" cy="90" r="11" fill="none" stroke="url(#rail)" stroke-width="1.5"/>
+<text class="fg" x="194" y="94.3" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle">2</text>
+<text class="fg" x="214" y="95" font-size="14.5" font-weight="600" fill="#1f2328">Collect</text>
+<rect class="inset" x="181" y="110" width="136" height="44" rx="6" fill="#ffffff" stroke="#d1d9e0" stroke-opacity="0.7"/>
+<text class="fg" x="190" y="128" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#1f2328"><tspan class="mu" fill="#59636e">r2s2r </tspan>collect</text>
+<text class="fg" x="190" y="144" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#1f2328"><tspan class="mu" fill="#59636e">r2s2r </tspan>dataset</text>
+<circle class="mu" cx="185.5" cy="171.5" r="2.5" fill="#59636e"/>
+<text class="mu" x="194" y="175" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#59636e">SIMULATION HOST</text>
+<rect class="card" x="341" y="66" width="156" height="124" rx="10" fill="#818b98" fill-opacity="0.08" stroke="#d1d9e0"/>
+<circle cx="364" cy="90" r="11" fill="none" stroke="url(#rail)" stroke-width="1.5"/>
+<text class="fg" x="364" y="94.3" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle">3</text>
+<text class="fg" x="384" y="95" font-size="14.5" font-weight="600" fill="#1f2328">Train</text>
+<rect class="inset" x="351" y="110" width="136" height="44" rx="6" fill="#ffffff" stroke="#d1d9e0" stroke-opacity="0.7"/>
+<text class="fg" x="360" y="136" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#1f2328"><tspan class="mu" fill="#59636e">r2s2r </tspan>train starvla</text>
+<circle class="mu" cx="355.5" cy="171.5" r="2.5" fill="#59636e"/>
+<text class="mu" x="364" y="175" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#59636e">MODEL GPU</text>
+<rect class="card" x="511" y="66" width="156" height="124" rx="10" fill="#818b98" fill-opacity="0.08" stroke="#d1d9e0"/>
+<circle cx="534" cy="90" r="11" fill="none" stroke="url(#rail)" stroke-width="1.5"/>
+<text class="fg" x="534" y="94.3" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle">4</text>
+<text class="fg" x="554" y="95" font-size="14.5" font-weight="600" fill="#1f2328">Serve</text>
+<rect class="inset" x="521" y="110" width="136" height="44" rx="6" fill="#ffffff" stroke="#d1d9e0" stroke-opacity="0.7"/>
+<text class="fg" x="530" y="136" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#1f2328"><tspan class="mu" fill="#59636e">r2s2r </tspan>serve starvla</text>
+<circle class="mu" cx="525.5" cy="171.5" r="2.5" fill="#59636e"/>
+<text class="mu" x="534" y="175" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#59636e">MODEL GPU</text>
+<rect class="card" x="681" y="66" width="156" height="124" rx="10" fill="#818b98" fill-opacity="0.08" stroke="#d1d9e0"/>
+<circle cx="704" cy="90" r="11" fill="none" stroke="url(#rail)" stroke-width="1.5"/>
+<text class="fg" x="704" y="94.3" font-size="12" font-weight="600" fill="#1f2328" text-anchor="middle">5</text>
+<text class="fg" x="724" y="95" font-size="14.5" font-weight="600" fill="#1f2328">Deploy</text>
+<rect class="inset" x="691" y="110" width="136" height="44" rx="6" fill="#ffffff" stroke="#d1d9e0" stroke-opacity="0.7"/>
+<text class="fg" x="700" y="128" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#1f2328"><tspan class="mu" fill="#59636e">r2s2r </tspan>deploy check</text>
+<text class="fg" x="700" y="144" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#1f2328"><tspan class="mu" fill="#59636e">r2s2r </tspan>deploy run</text>
+<circle class="mu" cx="695.5" cy="171.5" r="2.5" fill="#59636e"/>
+<text class="mu" x="704" y="175" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#59636e">ROBOT STATION</text>
+<text class="mu" x="157" y="258.5" font-size="9.5" font-weight="600" letter-spacing="1.3" fill="#59636e" text-anchor="end">OPTIONAL PATHS</text>
+<path class="dash" d="M419 190V220" stroke="#59636e" stroke-width="1.25" stroke-dasharray="2.5 3.5" stroke-linecap="round" fill="none"/>
+<rect class="outline" x="171" y="220" width="326" height="70" rx="10" fill="none" stroke="#d1d9e0" stroke-dasharray="4 4"/>
+<circle cx="194" cy="243" r="11" fill="none" stroke="url(#rail)" stroke-width="1.5"/>
+<text class="fg" x="194" y="247" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">3′</text>
+<text class="fg" x="214" y="248" font-size="14.5" font-weight="600" fill="#1f2328">Code-as-Policy</text>
+<text class="fg" x="483" y="247.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#1f2328" text-anchor="end"><tspan class="mu" fill="#59636e">r2s2r </tspan>code-policy</text>
+<text class="mu" x="185" y="268" font-size="10.5" fill="#59636e">Agent-written policies, tested in MuJoCo</text>
+<circle class="mu" cx="187.5" cy="278.5" r="2.5" fill="#59636e"/>
+<text class="mu" x="196" y="282" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#59636e">DESKTOP · NO TRAINING</text>
+<path class="dash" d="M589 190V220" stroke="#59636e" stroke-width="1.25" stroke-dasharray="2.5 3.5" stroke-linecap="round" fill="none"/>
+<rect class="outline" x="511" y="220" width="326" height="70" rx="10" fill="none" stroke="#d1d9e0" stroke-dasharray="4 4"/>
+<circle cx="534" cy="243" r="11" fill="none" stroke="url(#rail)" stroke-width="1.5"/>
+<text class="fg" x="534" y="247" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">4′</text>
+<text class="fg" x="554" y="248" font-size="14.5" font-weight="600" fill="#1f2328">Evaluate in simulation</text>
+<text class="fg" x="823" y="247.5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#1f2328" text-anchor="end"><tspan class="mu" fill="#59636e">r2s2r </tspan>eval</text>
+<text class="mu" x="525" y="268" font-size="10.5" fill="#59636e">Closed-loop success rates in the collection simulator</text>
+<circle class="mu" cx="527.5" cy="278.5" r="2.5" fill="#59636e"/>
+<text class="mu" x="536" y="282" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#59636e">SIMULATION HOST</text>
+</svg>

@@ -1,0 +1,180 @@
+inspatio-r2s2r
+Copyright 2026 InSpatio
+
+InSpatio licenses its original code under the Apache License, Version 2.0
+(see LICENSE). For the Blender inspection script only, you may instead choose
+the GNU General Public License, version 3 or any later version.
+
+    src/r2s2r/real2sim/assembly/reconstruction_studio.py
+    SPDX-License-Identifier: Apache-2.0 OR GPL-3.0-or-later
+
+The GPL version 3 text is in src/r2s2r/real2sim/assembly/LICENSE-GPL-3.0.
+Blender is installed separately and retains its own license.
+
+Third-party components, their sources and licenses are listed in third_party.yaml
+(THIRD_PARTY.md is generated from it).
+
+-------------------------------------------------------------------------------
+EVA-Client
+-------------------------------------------------------------------------------
+Portions of this product are adapted from EVA-Client
+(https://github.com/Noietch/EVA-CLIENT), Copyright 2026 CoLab, licensed under
+the Apache License, Version 2.0. A copy of that license is in
+src/r2s2r/deploy/LICENSE-APACHE-2.0.
+
+Modification notice (Apache License 2.0, section 4(b)): InSpatio modified the
+adapted files. The station runtime, console, robot models and PiPER driver
+under src/r2s2r/deploy/ (and the PiPER driver since moved to
+src/r2s2r/hardware/piper/ros2/) were moved into the r2s2r package, renamed and
+changed, and EVA-Client's ROS 1 backend was removed. The control-channel
+client and the fake critic and policy servers under
+examples/02_piper_workcell/ are adapted from EVA-Client's examples.
+Every adapted file (Python modules, the console's HTML, CSS and JavaScript,
+and the example scripts) carries a top-of-file modification notice.
+
+-------------------------------------------------------------------------------
+MMEngine
+-------------------------------------------------------------------------------
+The Config and Registry classes in src/r2s2r/deploy/core/cfg/ are a pruned
+and modified copy of code from MMEngine (https://github.com/open-mmlab/mmengine),
+inherited through EVA-Client.
+
+Copyright 2018-2023 OpenMMLab. All rights reserved.
+Licensed under the Apache License, Version 2.0.
+
+-------------------------------------------------------------------------------
+openpi-client
+-------------------------------------------------------------------------------
+This product includes openpi_client/msgpack_numpy.py from Physical Intelligence's
+openpi-client 0.1.2 (https://github.com/Physical-Intelligence/openpi). The codec
+is distributed at src/r2s2r/deploy/core/msgpack_numpy.py under the Apache License,
+Version 2.0. The license text is in src/r2s2r/deploy/LICENSE-APACHE-2.0.
+
+The openpi-client authors credit msgpack-numpy as the basis for this codec.
+The notice below comes from msgpack-numpy's LICENSE.md. The codec uses
+NumPy and msgpack directly.
+
+-------------------------------------------------------------------------------
+msgpack-numpy (BSD-3-Clause)
+-------------------------------------------------------------------------------
+https://github.com/lebedov/msgpack-numpy
+
+Copyright (c) 2013-2022, Lev E. Givon.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+* Redistributions of source code must retain the above copyright
+  notice, this list of conditions and the following disclaimer.
+* Redistributions in binary form must reproduce the above
+  copyright notice, this list of conditions and the following
+  disclaimer in the documentation and/or other materials provided
+  with the distribution.
+* Neither the name of Lev E. Givon nor the names of any
+  contributors may be used to endorse or promote products derived
+  from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+-------------------------------------------------------------------------------
+StarVLA
+-------------------------------------------------------------------------------
+The patches in requirements/patches/ and requirements/patches/optional/ include
+context from StarVLA. The upstream repository is https://github.com/starVLA/starVLA.
+The source archive contains the patches. The upstream checkout stays external.
+
+Pinned upstream commit: eb4511803ed87c3f85b3791160d3005e6c0d9c2b
+Parent commit:          68239d100ea00efa7cb35971ca12bee0d6193f68
+
+The following file-specific notices apply to the upstream context in the
+patches. Paths are relative to the StarVLA repository at the pinned commit.
+InSpatio's changes are recorded in the patch files. For the Apache License,
+Version 2.0, see LICENSE.
+
+starvla-0001-piper-deployment.patch
+  starVLA/dataloader/lerobot_datasets.py
+    Copyright 2025 NVIDIA Corp. and affiliates. All rights reserved.
+    Modified by [Fangjing Wang/ SUST University] in [2025].
+    Modified by [Jinhui YE/ HKUST University] in [2025].
+  starVLA/model/framework/WM4A/CosmoPredict2PI.py
+    Copyright 2025 starVLA community. All rights reserved.
+    Licensed under the MIT License.
+
+optional/starvla-0002-pi05-cuda-graph-inference.patch
+  starVLA/model/modules/vlm/openpi_transformers/gemma/modeling_gemma.py
+    Copyright 2024 Google Inc. HuggingFace Inc. team. All rights reserved.
+    Licensed under the Apache License, Version 2.0.
+
+starvla-0003-shared-cache-visibility.patch
+  starVLA/dataloader/gr00t_lerobot/datasets.py
+    SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+    SPDX-License-Identifier: Apache-2.0
+
+The following is the complete LICENSE file at the pinned commit.
+
+    MIT License
+
+    Copyright (c) StarVLA Team.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    Rebases are allowed for forks and feature branches. When rebasing from upstream StarVLA, use descriptive commit messages, e.g., "chore: clone from StarVLA".
+    Preserve attribution: keep at least the two latest upstream StarVLA commits as separate.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+
+-------------------------------------------------------------------------------
+InSpatio PiPER collection workcell (stations/piper_dual/assets)
+-------------------------------------------------------------------------------
+InSpatio assembled the dual-arm workcell, calibrated the cameras, adapted
+the gripper and camera housings, aligned the mount collision geometry and
+prepared the USD scene, kinematic URDFs, tabletop materials and shallow
+basket. This release omits device identifiers and private provenance paths.
+
+The PiPER arm, gripper and camera mount incorporate AgileX components
+under the MIT license. The gripper records the following upstream revision.
+https://github.com/agilexrobotics/agx_arm_urdf/tree/f6642ce0d7872c686f29c99e9e10cd23d1d49313
+https://github.com/agilexrobotics/agx_arm_sim
+Copyright (c) 2026 aalicecc
+
+The camera model incorporates RealSense D435 geometry adapted for
+simulation, under the Apache License, Version 2.0.
+https://github.com/realsenseai/realsense-ros/tree/ros2-master/realsense2_description
+
+See AGILEX_LICENSE.txt, AGX_ARM_SIM_LICENSE.txt and REALSENSE_LICENSE.txt
+in stations/piper_dual/assets/robots/piper_dual/licenses/.
+
+Copyright (2025), RealSense, Inc.
+Certain Intel® RealSense™ products are sold by RealSense, Inc. under license from Intel Corporation),
+This "Software" is furnished under license and may only be used or copied in accordance with the terms of that license.
+No license, express or implied, by estoppel or otherwise, to any intellectual property rights is granted by this document.
+The Software is subject to change without notice and should not be construed as a commitment by RealSense, Inc. or Intel Corporation to market, license, sell or support any product or technology.
+Unless otherwise provided for in the license under which this Software is provided, the Software is provided AS IS, with no warranties of any kind, express or implied.
+Except as expressly permitted by the Software license, neither RealSense, Inc. nor Intel Corporation, or any of their suppliers, assumes any responsibility or liability for any errors or inaccuracies that may appear herein.
+Except as expressly permitted by the Software license, no part of the Software may be reproduced, stored in a retrieval system, transmitted in any form, or distributed by any means without the express written consent of RealSense, Inc.

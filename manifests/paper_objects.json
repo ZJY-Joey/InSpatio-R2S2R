@@ -1,0 +1,18 @@
+{
+  "id": "asset/paper-objects",
+  "kind": "asset",
+  "version": "V1.0",
+  "path": "metadata/objects.parquet",
+  "sha256": {
+    "huggingface": "a6886c521593644aa923366845a4ca507232038026c9a996bf3809b2a6bfe5d6",
+    "modelscope": "8ccedb0245e20d68639de0d3ba0a207b35136afa7a567a8d0a8fe0f2680be391"
+  },
+  "huggingface": "inspatio/R2S2R",
+  "modelscope": "InSpatio/R2S2R",
+  "revision": {
+    "huggingface": "b55ed8110c49dcb213a4a52eba2279dbb91ef213",
+    "modelscope": "c6a0a7d62088832e74a116a05c80b7a420aa58dc"
+  },
+  "license": "CC-BY-4.0",
+  "parents": []
+}

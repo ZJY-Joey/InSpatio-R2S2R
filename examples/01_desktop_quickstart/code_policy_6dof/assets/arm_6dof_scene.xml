@@ -1,0 +1,110 @@
+<mujoco model="articulated_6dof_pickbin_scene">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="640" offheight="480"/>
+  </visual>
+
+  <default>
+    <joint damping="2.0" armature="0.05"/>
+    <geom friction="1.2 0.005 0.0001" condim="4"/>
+    <position kp="220" kv="24" forcerange="-80 80"/>
+  </default>
+
+  <worldbody>
+    <light pos="0.0 -0.2 1.5" dir="0 0 -1" diffuse="0.95 0.95 0.95" specular="0.2 0.2 0.2"/>
+    <geom name="table" type="box" size="0.65 0.55 0.02" pos="0 0 -0.02" rgba="0.76 0.68 0.58 1" friction="0.9 0.005 0.0001"/>
+
+    <!-- Calibrated overhead front RGB-D camera looking down at tabletop & container -->
+    <camera name="front" pos="0.0 -0.74 0.86" xyaxes="1 0 0 0 0.76 0.65" fovy="58"/>
+
+    <!-- Real 6-DOF revolute articulated arm with full-link collisions & 2-finger parallel-jaw gripper -->
+    <body name="right_base" pos="0.0 -0.44 0.0">
+      <geom name="right_base_geom" type="cylinder" size="0.06 0.07" pos="0 0 0.07" rgba="0.22 0.24 0.28 1"/>
+      <body name="right_link1" pos="0 0 0.14">
+        <joint name="right_j1" type="hinge" axis="0 0 1" range="-2.8 2.8"/>
+        <geom name="right_l1_geom" type="capsule" fromto="0 0 0.01 0 0 0.05" size="0.042" rgba="0.30 0.34 0.40 1"/>
+        <body name="right_link2" pos="0 0 0.06">
+          <joint name="right_j2" type="hinge" axis="0 1 0" range="-1.8 2.2"/>
+          <geom name="right_l2_geom" type="capsule" fromto="0 0 0.02 0 0 0.32" size="0.036" rgba="0.88 0.42 0.16 1"/>
+          <body name="right_link3" pos="0 0 0.34">
+            <joint name="right_j3" type="hinge" axis="0 1 0" range="-2.4 2.4"/>
+            <geom name="right_l3_geom" type="capsule" fromto="0 0 0.02 0 0 0.28" size="0.030" rgba="0.30 0.34 0.40 1"/>
+            <body name="right_link4" pos="0 0 0.30">
+              <joint name="right_j4" type="hinge" axis="0 0 1" range="-2.8 2.8"/>
+              <geom name="right_l4_geom" type="capsule" fromto="0 0 0.01 0 0 0.04" size="0.025" rgba="0.88 0.42 0.16 1"/>
+              <body name="right_link5" pos="0 0 0.05">
+                <joint name="right_j5" type="hinge" axis="0 1 0" range="-2.2 2.2"/>
+                <geom name="right_l5_geom" type="capsule" fromto="0 0 0.01 0 0 0.05" size="0.024" rgba="0.30 0.34 0.40 1"/>
+                <body name="right_link6" pos="0 0 0.06">
+                  <joint name="right_j6" type="hinge" axis="0 0 1" range="-3.0 3.0"/>
+                  <geom name="right_palm" type="box" size="0.022 0.046 0.016" pos="0 0 0.016" rgba="0.18 0.20 0.24 1"/>
+                  <site name="right_pinch" pos="0 0 0.088" size="0.006" rgba="0.1 0.9 0.2 0.6"/>
+                  <body name="right_finger_l" pos="0 0.008 0.032">
+                    <joint name="right_grip_l" type="slide" axis="0 1 0" range="0.0 0.046" damping="1.5"/>
+                    <geom name="right_pad_l" type="box" size="0.012 0.006 0.034" pos="0 0 0.034" rgba="0.12 0.12 0.14 1" friction="2.0 0.01 0.001"/>
+                  </body>
+                  <body name="right_finger_r" pos="0 -0.008 0.032">
+                    <joint name="right_grip_r" type="slide" axis="0 -1 0" range="0.0 0.046" damping="1.5"/>
+                    <geom name="right_pad_r" type="box" size="0.012 0.006 0.034" pos="0 0 0.034" rgba="0.12 0.12 0.14 1" friction="2.0 0.01 0.001"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Hollow open-top container (260 x 180 x 80 mm) -->
+    <body name="bin_shallow" pos="0.14 0.02 0.0">
+      <freejoint name="bin_free"/>
+      <inertial pos="0 0 0.025" mass="0.65" diaginertia="0.004 0.005 0.007"/>
+      <geom name="bin_floor" type="box" size="0.130 0.090 0.003" pos="0 0 0.003" rgba="0.22 0.44 0.72 1"/>
+      <geom name="bin_wall_px" type="box" size="0.003 0.090 0.040" pos="0.127 0 0.040" rgba="0.22 0.44 0.72 1"/>
+      <geom name="bin_wall_nx" type="box" size="0.003 0.090 0.040" pos="-0.127 0 0.040" rgba="0.22 0.44 0.72 1"/>
+      <geom name="bin_wall_py" type="box" size="0.130 0.003 0.040" pos="0 0.087 0.040" rgba="0.22 0.44 0.72 1"/>
+      <geom name="bin_wall_ny" type="box" size="0.130 0.003 0.040" pos="0 -0.087 0.040" rgba="0.22 0.44 0.72 1"/>
+    </body>
+
+    <!-- Pickable rigid tabletop items -->
+    <body name="item_red_box" pos="-0.14 -0.04 0.030">
+      <freejoint name="item_red_free"/>
+      <inertial pos="0 0 0" mass="0.08" diaginertia="0.0001 0.0001 0.0001"/>
+      <geom name="item_red_geom" type="box" size="0.022 0.022 0.030" rgba="0.82 0.20 0.18 1" friction="1.4 0.008 0.0005"/>
+    </body>
+    <body name="item_green_box" pos="-0.16 0.08 0.028">
+      <freejoint name="item_green_free"/>
+      <inertial pos="0 0 0" mass="0.075" diaginertia="0.0001 0.0001 0.0001"/>
+      <geom name="item_green_geom" type="box" size="0.024 0.020 0.028" rgba="0.18 0.68 0.32 1" friction="1.4 0.008 0.0005"/>
+    </body>
+  </worldbody>
+
+  <!-- Exclude only adjacent/collar joint pairs (right_base is welded to worldbody) while keeping full-link collisions active -->
+  <contact>
+    <exclude body1="world" body2="right_link1"/>
+    <exclude body1="right_base" body2="right_link1"/>
+    <exclude body1="right_base" body2="right_link2"/>
+    <exclude body1="right_link1" body2="right_link2"/>
+    <exclude body1="right_link2" body2="right_link3"/>
+    <exclude body1="right_link3" body2="right_link4"/>
+    <exclude body1="right_link3" body2="right_link5"/>
+    <exclude body1="right_link4" body2="right_link5"/>
+    <exclude body1="right_link4" body2="right_link6"/>
+    <exclude body1="right_link5" body2="right_link6"/>
+    <exclude body1="right_link5" body2="right_finger_l"/>
+    <exclude body1="right_link5" body2="right_finger_r"/>
+  </contact>
+
+  <actuator>
+    <position name="act_right_j1" joint="right_j1" ctrlrange="-2.8 2.8"/>
+    <position name="act_right_j2" joint="right_j2" ctrlrange="-1.8 2.2"/>
+    <position name="act_right_j3" joint="right_j3" ctrlrange="-2.4 2.4"/>
+    <position name="act_right_j4" joint="right_j4" ctrlrange="-2.8 2.8"/>
+    <position name="act_right_j5" joint="right_j5" ctrlrange="-2.2 2.2"/>
+    <position name="act_right_j6" joint="right_j6" ctrlrange="-3.0 3.0"/>
+    <position name="act_right_gl" joint="right_grip_l" kp="140" kv="14" ctrlrange="0.0 0.046" forcerange="-35 35"/>
+    <position name="act_right_gr" joint="right_grip_r" kp="140" kv="14" ctrlrange="0.0 0.046" forcerange="-35 35"/>
+  </actuator>
+</mujoco>

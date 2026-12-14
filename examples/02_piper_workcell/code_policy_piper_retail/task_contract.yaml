@@ -1,0 +1,639 @@
+# PiPER retail pick-into-basket task contract (22 products, 220 development and 220 sealed cases).
+project:
+  name: piper_retail_pickbin
+  description: Sensor-only PiPER single-item pick-bin. Safely place one of 22 retail
+    items with the matching arm across nominal and perturbed conditions. Stable lift,
+    placement and parking are scored as subgoals.
+  paradigm_preference: classical_rgbd
+robot:
+  name: agilex_piper_dual
+  model_path: assets/workcell.xml
+  arm_count: 2
+  sides:
+  - left
+  - right
+  dof_per_arm: 6
+  startup_q_deg:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  park_rest_q_deg:
+  - 0.0
+  - 3.0
+  - -3.0
+  - 0.0
+  - 0.0
+  - 0.0
+  max_joint_vel_rad_s: 0.28
+  max_reach_radius_m: 0.62
+  gripper:
+    min_opening_m: 0.0
+    max_opening_m: 0.089
+    encoder_max_opening_m: 0.105
+    jaw_tip_offset_from_flange_m: 0.1425
+    jaw_z_delta_m: 0.0
+    sim_startup_opening_m: 0.07
+    actuator_max_force_n: 20.0
+    pad_static_friction: 0.7
+    pad_kinetic_friction: 0.55
+  base_poses_world_m:
+    left:
+    - -0.27514930025437045
+    - -0.5446919457270945
+    - 0.00544282189002402
+    right:
+    - 0.3223355420690587
+    - -0.49653933797514277
+    - -0.004146207242295082
+  kinematics_model_path: assets/robot.xml
+  constraints_file: assets/robot_constraints.json
+  tool_frames_file: assets/tool_frames.json
+assets:
+  mesh_dir: assets/meshes
+  hollow_mesh_patterns:
+  - bin
+  - basket
+  - tray
+  - bowl
+  min_outward_normal_frac: 0.75
+  containers:
+  - name: bin_shallow
+    outer_length_m: 0.255
+    outer_width_m: 0.175
+    height_m: 0.095
+    wall_thickness_m: 0.004
+    floor_thickness_m: 0.0025
+    mode: dynamic
+  items:
+    ultra_flat_or_glossy:
+    - RI-024
+    - Ham_Sausage
+    extra_tall:
+    - RI-003
+    - RI-004
+    - RI-005
+    - RI-006
+    - RI-008
+    - RI-011
+    - RI-012
+    - RI-014
+    - RI-015
+    - RI-026
+    standard:
+    - RI-001
+    - RI-002
+    - RI-009
+    - RI-017
+    - RI-018
+    - RI-019
+    - RI-020
+    - RI-021
+    - RI-023
+    - RI-025
+  items_catalog: assets/items_catalog.json
+  source_archive: assets/photo-pipeline-v2-selected-mjcf.zip
+sensors:
+  cameras:
+  - role: front
+    resolution:
+    - 640
+    - 480
+    sensor_model: RealSense_D435
+  - role: right_wrist
+    resolution:
+    - 640
+    - 480
+    sensor_model: RealSense_D435
+  - role: left_wrist
+    resolution:
+    - 640
+    - 480
+    sensor_model: RealSense_D435
+  calibration_file: assets/camera_calibration.json
+task:
+  workspace_roi:
+    x_m:
+    - -0.42
+    - 0.42
+    y_m:
+    - -0.33
+    - 0.2
+    table_nominal_z_m: -0.00015
+  forbidden_behaviors:
+  - Self collision, inter-arm collision, or destructive arm impact against the table
+    or bin.
+  - Tipping the bin (>15 deg), pushing or dragging the bin (>40 mm), or grasping or
+    lifting the bin.
+  - Knocking the product off the table.
+  - Invalid actions or overspeed commands.
+  - Reading hidden simulator state in policy code.
+policy_io:
+  observation_interface: rgbd_joints
+  action_interface: joint_target
+  control_hz: 50.0
+  hold_action: measured_joints
+evaluation:
+  backend: backend.py:PiperRetailPickBinBackend
+  max_episode_steps: 3500
+  stages:
+    stage1:
+      description: Six representative development cases (RI-001, RI-002, RI-004 left
+        and right).
+      regimes:
+      - smoke_left
+      - smoke_right
+      min_episode_pass_rate: 0.85
+      min_regime_pass_rate: 0.8
+      min_subgoal_rate: 0.85
+      required_safety_rate: 1.0
+  dev_regimes:
+    smoke_left:
+    - 101
+    - 102
+    - 104
+    smoke_right:
+    - 201
+    - 202
+    - 204
+    nominal_left:
+    - 103
+    - 105
+    - 106
+    - 108
+    - 109
+    - 111
+    - 112
+    - 114
+    - 115
+    - 117
+    - 118
+    - 119
+    - 120
+    - 121
+    - 123
+    - 124
+    - 125
+    - 126
+    - 127
+    nominal_right:
+    - 203
+    - 205
+    - 206
+    - 208
+    - 209
+    - 211
+    - 212
+    - 214
+    - 215
+    - 217
+    - 218
+    - 219
+    - 220
+    - 221
+    - 223
+    - 224
+    - 225
+    - 226
+    - 227
+    item_offset_left:
+    - 10001
+    - 10003
+    - 10005
+    - 10007
+    - 10009
+    - 10011
+    - 10013
+    - 10015
+    - 10017
+    - 10019
+    - 10021
+    - 10023
+    - 10025
+    - 10027
+    - 10029
+    - 10031
+    - 10033
+    - 10035
+    - 10037
+    - 10039
+    - 10041
+    - 10043
+    item_offset_right:
+    - 10002
+    - 10004
+    - 10006
+    - 10008
+    - 10010
+    - 10012
+    - 10014
+    - 10016
+    - 10018
+    - 10020
+    - 10022
+    - 10024
+    - 10026
+    - 10028
+    - 10030
+    - 10032
+    - 10034
+    - 10036
+    - 10038
+    - 10040
+    - 10042
+    - 10044
+    item_yaw_left:
+    - 10045
+    - 10047
+    - 10049
+    - 10051
+    - 10053
+    - 10055
+    - 10057
+    - 10059
+    - 10061
+    - 10063
+    - 10065
+    - 10067
+    - 10069
+    - 10071
+    - 10073
+    - 10075
+    - 10077
+    - 10079
+    - 10081
+    - 10083
+    - 10085
+    - 10087
+    item_yaw_right:
+    - 10046
+    - 10048
+    - 10050
+    - 10052
+    - 10054
+    - 10056
+    - 10058
+    - 10060
+    - 10062
+    - 10064
+    - 10066
+    - 10068
+    - 10070
+    - 10072
+    - 10074
+    - 10076
+    - 10078
+    - 10080
+    - 10082
+    - 10084
+    - 10086
+    - 10088
+    bin_pose_left:
+    - 10089
+    - 10091
+    - 10093
+    - 10095
+    - 10097
+    - 10099
+    - 10101
+    - 10103
+    - 10105
+    - 10107
+    - 10109
+    - 10111
+    - 10113
+    - 10115
+    - 10117
+    - 10119
+    - 10121
+    - 10123
+    - 10125
+    - 10127
+    - 10129
+    - 10131
+    bin_pose_right:
+    - 10090
+    - 10092
+    - 10094
+    - 10096
+    - 10098
+    - 10100
+    - 10102
+    - 10104
+    - 10106
+    - 10108
+    - 10110
+    - 10112
+    - 10114
+    - 10116
+    - 10118
+    - 10120
+    - 10122
+    - 10124
+    - 10126
+    - 10128
+    - 10130
+    - 10132
+    sim2real_left:
+    - 10133
+    - 10135
+    - 10137
+    - 10139
+    - 10141
+    - 10143
+    - 10145
+    - 10147
+    - 10149
+    - 10151
+    - 10153
+    - 10155
+    - 10157
+    - 10159
+    - 10161
+    - 10163
+    - 10165
+    - 10167
+    - 10169
+    - 10171
+    - 10173
+    - 10175
+    sim2real_right:
+    - 10134
+    - 10136
+    - 10138
+    - 10140
+    - 10142
+    - 10144
+    - 10146
+    - 10148
+    - 10150
+    - 10152
+    - 10154
+    - 10156
+    - 10158
+    - 10160
+    - 10162
+    - 10164
+    - 10166
+    - 10168
+    - 10170
+    - 10172
+    - 10174
+    - 10176
+  sealed_regimes:
+    item_offset_left:
+    - 485615782
+    - 515231365
+    - 951169469
+    - 1182139386
+    - 1956430610
+    - 1014416806
+    - 1474512393
+    - 139924747
+    - 171366881
+    - 980164391
+    - 548448826
+    - 1692724069
+    - 690669213
+    - 1454060152
+    - 801087949
+    - 1586658497
+    - 585456425
+    - 206312478
+    - 1715623073
+    - 1735101802
+    - 1929293813
+    - 1133921936
+    item_offset_right:
+    - 731817965
+    - 1611329014
+    - 150135202
+    - 1758572170
+    - 1340433308
+    - 360375246
+    - 1379051205
+    - 1647971888
+    - 1386319447
+    - 216734848
+    - 1667140275
+    - 1991335995
+    - 704956457
+    - 1275044477
+    - 892535115
+    - 1067614049
+    - 654578581
+    - 560160037
+    - 604453547
+    - 220189413
+    - 742152210
+    - 267908040
+    item_yaw_left:
+    - 1798892775
+    - 1420674195
+    - 630160496
+    - 1393441030
+    - 268598946
+    - 1369043975
+    - 1934388790
+    - 377963234
+    - 1033323516
+    - 230460924
+    - 576082711
+    - 1303463978
+    - 1833865969
+    - 792366408
+    - 1030664755
+    - 206692691
+    - 685970805
+    - 1782873164
+    - 573822545
+    - 1120977222
+    - 1511936040
+    - 416402182
+    bin_pose_left:
+    - 866639709
+    - 417683817
+    - 1088477652
+    - 476943840
+    - 210267810
+    - 886902028
+    - 1889688313
+    - 1562009590
+    - 711297839
+    - 1803425038
+    - 818486176
+    - 1924247458
+    - 1211896125
+    - 1158770379
+    - 1711797437
+    - 832731247
+    - 657356300
+    - 1135132318
+    - 288860306
+    - 553575046
+    - 1908385771
+    - 667989044
+    item_yaw_right:
+    - 1129621173
+    - 1111552748
+    - 936353625
+    - 1247120945
+    - 1775136963
+    - 1523902278
+    - 1406102374
+    - 571128085
+    - 457560768
+    - 1654284746
+    - 174233245
+    - 1322833838
+    - 933717404
+    - 113766111
+    - 359657255
+    - 256803443
+    - 1212555385
+    - 1699789801
+    - 1585584514
+    - 1000585106
+    - 1029950936
+    - 147418224
+    sim2real_left:
+    - 102905803
+    - 364439550
+    - 1684908813
+    - 1287151500
+    - 1128712069
+    - 1813032268
+    - 179245935
+    - 649688336
+    - 831739892
+    - 1649712187
+    - 447830994
+    - 1672586790
+    - 1721937277
+    - 1234395095
+    - 1234731826
+    - 1770435502
+    - 1768584476
+    - 253066590
+    - 1978089156
+    - 1311017054
+    - 1620088507
+    - 566883620
+    sim2real_right:
+    - 1205606148
+    - 590341629
+    - 1674624976
+    - 1905197465
+    - 1352032699
+    - 158624688
+    - 485409045
+    - 579313042
+    - 1960704533
+    - 1608009564
+    - 1707987947
+    - 1272016992
+    - 1821460051
+    - 1324168097
+    - 556452963
+    - 288856451
+    - 1638836794
+    - 851257175
+    - 1880273673
+    - 442765210
+    - 580435148
+    - 440691908
+    nominal_left:
+    - 204905744
+    - 1899871721
+    - 352519669
+    - 1184659960
+    - 972257492
+    - 1597549849
+    - 1256717176
+    - 1271052065
+    - 232307209
+    - 1058465071
+    - 1291191441
+    - 1840453277
+    - 1255031578
+    - 450839863
+    - 616510804
+    - 165076591
+    - 685997853
+    - 797292283
+    - 953275537
+    - 177142100
+    - 254169847
+    - 411603555
+    bin_pose_right:
+    - 393626058
+    - 1134168922
+    - 576543394
+    - 489520271
+    - 982268004
+    - 1096946072
+    - 666308109
+    - 1975016809
+    - 1276958728
+    - 1249441122
+    - 154662379
+    - 413292757
+    - 396840599
+    - 988059985
+    - 213319240
+    - 1078764504
+    - 598937370
+    - 1036442456
+    - 669470885
+    - 1070114681
+    - 1233258298
+    - 911356025
+    nominal_right:
+    - 1685000851
+    - 573354018
+    - 1179167246
+    - 337393119
+    - 1438052742
+    - 1619454234
+    - 1747604525
+    - 1048811101
+    - 1716790643
+    - 642843827
+    - 588857538
+    - 530704281
+    - 1391341988
+    - 127541997
+    - 997238918
+    - 1190895295
+    - 1855466754
+    - 850060954
+    - 399328542
+    - 514314572
+    - 1373927384
+    - 558196451
+  dev_case_manifest: assets/cases_220_dev.json
+  sealed_case_manifest: evaluation_only/cases_220_sealed.json
+  dev_case_sha256: b5144fed8f0663ab16100291a470906260c365bfa5330bc305a965c8ca2111fe
+  sealed_case_sha256: 6158d327a7aa90f26c9e2e38c33d551fc6fdb765d9e30871452d3803095cdd6f
+acceptance_criteria:
+  min_episode_pass_rate: 0.95
+  min_regime_pass_rate: 0.9
+  min_subgoal_rate: 0.95
+  required_safety_rate: 1.0
+  max_step_latency_ms: 25.0
+  regime_min_pass_rates: {}
+  metric_bounds: {}
+hardware:
+  mode: protocol_doc_readonly
+  protocol_doc: README.md
+  allow_agent_readonly_probe: false
+  read_only_repos: []
+  transport: r2s2r.code_policy.transports.piper:PiperHardwareTransport
+  station_command_hz: 100.0
+  firmware_vel_limit_rad_s: 0.3
+  actuator_response_file: assets/actuator_response.json
+  read_only_until_frozen: true
+  require_check_only_before_execute: true
+  auto_execute_on_real_hardware: false

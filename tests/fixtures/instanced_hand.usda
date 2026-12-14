@@ -1,0 +1,79 @@
+#usda 1.0
+(
+    defaultPrim = "Arm"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+# Two sibling collision meshes share a reference on the palm and both fingers.
+class Xform "ContactShapes"
+{
+    def Mesh "Inner" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        point3f[] points = [(0, 0, 0), (0.01, 0, 0), (0, 0.01, 0)]
+        int[] faceVertexCounts = [3]
+        int[] faceVertexIndices = [0, 1, 2]
+    }
+    def Mesh "Outer" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        point3f[] points = [(0, 0, 0.01), (0.01, 0, 0.01), (0, 0.01, 0.01)]
+        int[] faceVertexCounts = [3]
+        int[] faceVertexIndices = [0, 1, 2]
+    }
+}
+
+# Removing the final instance of each group invalidates proxies into its prototype.
+class Xform "PalmShapes" (
+    prepend references = </ContactShapes>
+) {}
+class Xform "FingerShapes" (
+    prepend references = </ContactShapes>
+) {}
+
+def Xform "Arm"
+{
+    def Xform "Geometry"
+    {
+        def Xform "pedestal"
+        {
+            # This instance stays intact when flattening and can reference a local prototype.
+            def Xform "Foot" (
+                instanceable = true
+                prepend references = </ContactShapes>
+            ) {}
+            def Xform "hand_link"
+            {
+                def Xform "palm"
+                {
+                    def Xform "Shell" (
+                        instanceable = true
+                        prepend references = </PalmShapes>
+                    ) {}
+                    def Xform "jaw_a"
+                    {
+                        def Xform "Pad" (
+                            instanceable = true
+                            prepend references = </FingerShapes>
+                        ) {}
+                    }
+                    def Xform "jaw_b"
+                    {
+                        def Xform "Pad" (
+                            instanceable = true
+                            prepend references = </FingerShapes>
+                        ) {}
+                    }
+                }
+            }
+        }
+    }
+    def PhysicsRevoluteJoint "shoulder_pan" {}
+    def PhysicsRevoluteJoint "shoulder_lift" {}
+    def PhysicsRevoluteJoint "elbow" {}
+    def PhysicsPrismaticJoint "jaw_a_slide" {}
+    def PhysicsPrismaticJoint "jaw_b_slide" {}
+}

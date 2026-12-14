@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "default_frame": "Flange",
+  "grasp_frame": "JawTipMidpoint",
+  "transform_convention": "Column vectors; T_A_B maps coordinates in B into A. Translations are meters; quaternion order is wxyz.",
+  "Flange": {
+    "relative_prim_path": "link6",
+    "parent": "link6",
+    "translation_m": [
+      0,
+      0,
+      0
+    ],
+    "translation_in_link6_m": [
+      0,
+      0,
+      0
+    ],
+    "quaternion_wxyz": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "status": "active",
+    "meaning": "Default end-effector reference for SDK flange pose integration; physical SDK-to-model frame alignment still requires verification."
+  },
+  "JawTipMidpoint": {
+    "parent": "gripper_base",
+    "translation_m": [
+      0,
+      0,
+      0.138
+    ],
+    "translation_in_link6_m": [
+      0,
+      0,
+      0.1425
+    ],
+    "status": "active; CAD geometric grasp reference, not a calibrated task TCP",
+    "relative_prim_path": "gripper_base/JawTipMidpoint",
+    "quaternion_wxyz": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "NominalTCP": {
+    "parent": "link6",
+    "translation_m": [
+      0,
+      0,
+      0.1245
+    ],
+    "status": "deprecated",
+    "relative_prim_path": "link6/NominalTCP",
+    "quaternion_wxyz": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "deprecated": true,
+    "replacement": "Flange",
+    "meaning": "Historical unmeasured offset retained for interpreting old data only; never silently reinterpret its poses as flange poses."
+  },
+  "gripper_opening_convention": "total_opening_m = 2*joint1 = -2*joint2; command joint1 only; joint2 coupled by PhysX mimic"
+}

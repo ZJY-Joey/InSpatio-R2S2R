@@ -1,0 +1,13 @@
+{
+  "name": "starvla_pi05_20hz",
+  "note": "Template: StarVLA pi0.5 package of the piper_dual_qpos_20hz_h30 recipe (20 Hz, 30-step chunks), served by `r2s2r serve starvla` (station model file pi05_basket_20hz.py: three cameras, 15 executed steps per chunk). Run the server in the StarVLA environment: put that environment's r2s2r first on PATH through server.env, or write its full path in server.command. Replace <PACKAGE_DIR>, and <DATASET_DIR> with the training dataset written by `r2s2r collect finalize` (or remove data.dataset).",
+  "r2s2r_config": "deploy/runtime/configs/piper/models/pi05_basket_20hz.py",
+  "server": {
+    "command": ["r2s2r", "serve", "starvla", "<PACKAGE_DIR>", "--host", "127.0.0.1", "--port", "{port}"],
+    "startup_timeout_s": 900
+  },
+  "data": {
+    "source": "simulation",
+    "dataset": "<DATASET_DIR>"
+  }
+}

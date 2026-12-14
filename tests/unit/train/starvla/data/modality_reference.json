@@ -1,0 +1,78 @@
+{
+  "state": {
+    "left_joints": {
+      "original_key": "observations.state.qpos",
+      "start": 0,
+      "end": 6,
+      "absolute": true,
+      "dtype": "float32"
+    },
+    "left_gripper": {
+      "original_key": "observations.state.qpos",
+      "start": 6,
+      "end": 7,
+      "absolute": true,
+      "dtype": "float32"
+    },
+    "right_joints": {
+      "original_key": "observations.state.qpos",
+      "start": 7,
+      "end": 13,
+      "absolute": true,
+      "dtype": "float32"
+    },
+    "right_gripper": {
+      "original_key": "observations.state.qpos",
+      "start": 13,
+      "end": 14,
+      "absolute": true,
+      "dtype": "float32"
+    }
+  },
+  "action": {
+    "left_joints": {
+      "original_key": "action.qpos",
+      "start": 0,
+      "end": 6,
+      "absolute": true,
+      "dtype": "float32"
+    },
+    "left_gripper": {
+      "original_key": "action.qpos",
+      "start": 6,
+      "end": 7,
+      "absolute": true,
+      "dtype": "float32"
+    },
+    "right_joints": {
+      "original_key": "action.qpos",
+      "start": 7,
+      "end": 13,
+      "absolute": true,
+      "dtype": "float32"
+    },
+    "right_gripper": {
+      "original_key": "action.qpos",
+      "start": 13,
+      "end": 14,
+      "absolute": true,
+      "dtype": "float32"
+    }
+  },
+  "video": {
+    "cam_high": {
+      "original_key": "observation.images.cam_high"
+    },
+    "cam_left_wrist": {
+      "original_key": "observation.images.cam_left_wrist"
+    },
+    "cam_right_wrist": {
+      "original_key": "observation.images.cam_right_wrist"
+    }
+  },
+  "annotation": {
+    "human.action.task_description": {
+      "original_key": "task_index"
+    }
+  }
+}

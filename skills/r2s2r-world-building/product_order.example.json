@@ -1,0 +1,98 @@
+{
+  "spec": "r2s2r.product_order/v1",
+  "products": {
+    "spool": {
+      "profile": {
+        "axis": "z",
+        "sides": 8,
+        "sections_m": [
+          [0, 0.024, 0.024],
+          [0.009, 0.024, 0.024],
+          [0.014, 0.016, 0.016],
+          [0.066, 0.016, 0.016],
+          [0.071, 0.024, 0.024],
+          [0.08, 0.024, 0.024]
+        ],
+        "physics": {
+          "mass_kg": 0.08,
+          "com_m": [0, 0, 0.04],
+          "diagonal_inertia_kg_m2": [0.00005, 0.00005, 0.00002],
+          "static_friction": 0.55,
+          "dynamic_friction": 0.5,
+          "restitution": 0.04,
+          "mjcf_friction": [0.5, 0.001, 0.0002]
+        }
+      },
+      "appearance": {
+        "size_px": 128,
+        "prior_srgb": [166, 102, 74],
+        "views": [
+          {
+            "photo": "v0.jpg",
+            "mask": "m0.png",
+            "K": [
+              [560, 0, 128],
+              [0, 560, 128],
+              [0, 0, 1]
+            ],
+            "T_optical_asset": [
+              [0.780868809443, 0.624695047554, 0, 0],
+              [0.142484054923, -0.178105068653, -0.973641041972, 0.038945641679],
+              [-0.608228737016, 0.76028592127, -0.228085776381, 0.272182359815],
+              [0, 0, 0, 1]
+            ]
+          },
+          {
+            "photo": "v1.jpg",
+            "mask": "m1.png",
+            "K": [
+              [560, 0, 128],
+              [0, 560, 128],
+              [0, 0, 1]
+            ],
+            "T_optical_asset": [
+              [0.728199992693, -0.685364699005, 0, 0],
+              [-0.129722096765, -0.137829727813, -0.981924204683, 0.039276968187],
+              [0.672976186988, 0.715037198675, -0.18927455259, 0.245320850663],
+              [0, 0, 0, 1]
+            ]
+          }
+        ]
+      },
+      "geometry_views": [
+        1
+      ],
+      "geometry_holdout": 2,
+      "provenance": {
+        "scale": {
+          "source": "prior",
+          "basis": "Nominal dimensions for the synthetic spool example."
+        },
+        "mass": {
+          "source": "prior",
+          "basis": "Assigned control mass."
+        },
+        "inertia": {
+          "source": "prior",
+          "basis": "Assigned principal moments for the control."
+        },
+        "contact": {
+          "source": "prior",
+          "basis": "Nominal contact properties for this simulated material."
+        }
+      },
+      "optics": {
+        "scope": "rigid_exterior"
+      },
+      "dimensions_m": [0.048, 0.048, 0.08],
+      "mass_kg": 0.08,
+      "pose_xy_yaw_rad": [0, 0, 0],
+      "min_holdout_iou": 0.9,
+      "required_grips": [
+        [0, 0.48, 0, 14]
+      ],
+      "repair_axis": "z",
+      "max_parts": 20
+    }
+  }
+}

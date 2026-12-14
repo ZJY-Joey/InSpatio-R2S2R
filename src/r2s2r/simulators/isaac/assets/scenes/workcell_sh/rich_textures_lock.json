@@ -1,0 +1,1660 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "source": "Poly Haven (https://polyhaven.com/textures)",
+  "resolution": "1k",
+  "assets": {
+    "american_walnut_veneer": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "anti_skid_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "anti_slip_concrete": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "ash_veneer": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "bamboo_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood"
+    },
+    "bamboo_wall_03": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood"
+    },
+    "beam_wall_01": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "beige_wall_001": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "beige_wall_002": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_plaster"
+    },
+    "bi_stretch": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "black_painted_planks": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "black_walnut_veneer_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "blue_metal_plate": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "blue_painted_planks": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "blue_plaster_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "blue_plaster_weathered": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "brick_4": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "brick_wall_001": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "brick_wall_005": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "brick_wall_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "brick_wall_07": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "brick_wall_08": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "brick_wall_10": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "brick_wall_12": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "brown_brick_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "brown_floor_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "brown_leather": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "brown_planks_03": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "brown_planks_04": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "brown_planks_05": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "brown_planks_07": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "brown_planks_08": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "brown_planks_09": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "brushed_concrete_03": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "brushed_concrete_2": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "caban": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "cherry_veneer": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "clay_block_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_wall"
+    },
+    "clay_plaster": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "coated_pine_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "concrete": {
+      "roles": [
+        "table",
+        "wall"
+      ],
+      "category": "concrete_plaster"
+    },
+    "concrete_block_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "concrete_block_wall_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_plaster"
+    },
+    "concrete_brick_wall_001": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "concrete_floor": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "concrete_floor_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "concrete_floor_painted": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "concrete_floor_worn_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "concrete_layers": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "concrete_layers_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "concrete_panels": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "concrete_pavers_03": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "concrete_slab_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "concrete_slab_wall_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_plaster"
+    },
+    "concrete_tile_facade": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "concrete_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "concrete_tiles_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "concrete_wall_001": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "concrete_wall_003": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_plaster"
+    },
+    "concrete_wall_004": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "concrete_wall_005": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_plaster"
+    },
+    "concrete_wall_006": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "concrete_wall_007": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "concrete_wall_008": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_plaster"
+    },
+    "concrete_wall_009": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "container_side": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "corrugated_iron_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "corrugated_iron_03": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "cotton_jersey": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "cracked_concrete": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "crepe_georgette": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "crepe_satin": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "curly_teddy_checkered": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "curly_teddy_natural": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "dark_brick_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "dark_planks": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "dark_wooden_planks": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "dashed_anti_skid_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "decrepit_wallpaper": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "denim_fabric": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "denim_fabric_03": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "denim_fabric_04": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "denim_fabric_05": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "denmin_fabric_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "diamond_concrete_pavers": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "embedded_plank_flooring": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "european_walnut_veneer_05": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "exterior_wall_cladding_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "exterior_wall_cladding_03": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "fabric_leather_01": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "fabric_leather_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "fabric_pattern_07": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "factory_brick": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "faux_fur_geometric": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "flamed_black_veneer": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "floor_tiles_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "floor_tiles_04": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "floor_tiles_06": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "floor_tiles_08": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "floor_tiles_09": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "floral_jacquard": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "gingham_check": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "granite_tile": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "granite_tile_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "granite_tile_03": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "granite_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "green_metal_rust": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "green_rough_planks": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "grey_cartago_01": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "grey_cartago_03": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "grey_lati_veneer": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "grey_oak_veneer_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "grey_plaster": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "grey_plaster_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "grey_plaster_03": {
+      "roles": [
+        "table",
+        "wall"
+      ],
+      "category": "concrete_plaster"
+    },
+    "grey_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "hacked_concrete": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "herringbone_brick_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "herringbone_brick_03": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "herringbone_concrete_tile_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "herringbone_parquet": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "hessian_230": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "hessian_380": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "interior_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "interlocking_concrete_pavers": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "japanese_cedar_planks": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "jersey_melange": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "jogging_melange": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "knitted_fleece": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "lacquered_cherry_wood": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "laminate_floor_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "large_floor_tiles_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "large_grey_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "leather_white": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "long_white_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "marble_mosaic_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "marble_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "metal_plate": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "metal_plate_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "mixed_brick_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "mixed_stone_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "mocha_oak_veneer": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "oak_veneer_03": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "oak_veneer_05": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "okoume_veneer": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "old_mosaic_floor": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "old_planks_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "old_stone_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_wall"
+    },
+    "old_stone_wall_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_wall"
+    },
+    "old_wood_floor": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "old_wooden_floor_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "olive_veneer": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "painted_concrete_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "painted_plaster_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "painted_worn_brick": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "patio_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "patterned_brick_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "patterned_brick_wall_03": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "patterned_clay_plaster": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "patterned_concrete_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_plaster"
+    },
+    "patterned_plaster_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "patterned_slate_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "plank_flooring": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "plank_flooring_04": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "planks_brown_10": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "plaster_brick_pattern": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "plaster_grey_04": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "plaster_stone_wall_01": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "plaster_stone_wall_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "plastered_stone_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "plastered_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "plastered_wall_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "plastered_wall_03": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "plastered_wall_04": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_plaster"
+    },
+    "plastered_wall_05": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "plywood": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "polar_fleece": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "precast_concrete_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "preconcrete_wall_001": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "preconcrete_wall_001_long": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_plaster"
+    },
+    "quatrefoil_jacquard_fabric": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "raw_plank_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood"
+    },
+    "rectangular_facade_tiles_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "rectangular_parquet": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "red_brick": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "red_brick_03": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "red_bricks_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "red_plaster_weathered": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "ribbed_block_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "ribbed_concrete_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_plaster"
+    },
+    "ribbed_corduroy": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "rock_embedded_tiles": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_wall"
+    },
+    "rosewood_veneer1": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "rough_block_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "rough_linen": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "rough_plaster_brick": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "rough_plaster_brick_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "rough_plasterbrick_05": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "rough_wood": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "rounded_square_tiled_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "rubber_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "rustic_stone_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_wall"
+    },
+    "rusty_corrugated_iron": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "rusty_metal": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "rusty_metal_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "rusty_metal_03": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "rusty_metal_04": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "rusty_metal_05": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "rusty_metal_grid": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "rusty_metal_sheet": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "rusty_painted_metal": {
+      "roles": [
+        "table"
+      ],
+      "category": "metal"
+    },
+    "scuba_suede": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "seaworn_stone_tiles": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "silver_oak_veneer_01": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "slate_driveway": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "slate_floor": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "slate_floor_03": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "smoke_speckled_veneer": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "square_concrete_pavers": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "square_tiled_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "square_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "square_tiles_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "stacked_brick_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "stacked_stone_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_wall"
+    },
+    "stained_pine": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "stone_block_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_wall"
+    },
+    "stone_embedded_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "stone_tile_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "stone_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "stone_tiles_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_wall"
+    },
+    "stone_wall_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_wall"
+    },
+    "stone_wall_04": {
+      "roles": [
+        "wall"
+      ],
+      "category": "stone_tile_wall"
+    },
+    "stretch_poplin": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "synthetic_wood": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "t_concrete_wall_002": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "terlenka": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "terracotta_floor_tiles": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "terry_cloth": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "tiled_floor_001": {
+      "roles": [
+        "table"
+      ],
+      "category": "stone_tile_marble"
+    },
+    "velour_velvet": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "waffle_pique_cotton": {
+      "roles": [
+        "table"
+      ],
+      "category": "fabric_leather"
+    },
+    "walnut_veneer_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "weathered_brown_planks": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "weathered_plank_siding": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "weathered_planks": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "white_bricks": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "white_oak_veneer": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "white_planks_clean": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "white_plaster_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "white_plaster_rough_01": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "white_plaster_rough_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "white_rough_plaster": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "white_stucco": {
+      "roles": [
+        "table"
+      ],
+      "category": "concrete_plaster"
+    },
+    "white_stucco_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "wood_cabinet_worn_long": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "wood_floor": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "wood_floor_worn": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "wood_inlaid_concrete_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "concrete_wall"
+    },
+    "wood_inlaid_stone_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood"
+    },
+    "wood_plank_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "wood_planks": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "wood_planks_grey": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "wood_table_001": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "wood_textured_concrete": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "wood_trunk_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "wood_panel_wall"
+    },
+    "wooden_barrel": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "wooden_floor_02": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "wooden_panels": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "wooden_rough_planks": {
+      "roles": [
+        "table"
+      ],
+      "category": "wood"
+    },
+    "worn_brick_path": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "worn_cracked_plaster": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "worn_plaster_wall": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "yellow_brick": {
+      "roles": [
+        "wall"
+      ],
+      "category": "brick"
+    },
+    "yellow_plaster": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    },
+    "yellow_plaster_02": {
+      "roles": [
+        "wall"
+      ],
+      "category": "plaster_paint"
+    }
+  }
+}

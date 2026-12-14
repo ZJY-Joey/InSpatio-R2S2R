@@ -1,0 +1,50 @@
+StarVLA: wait for the caches of rank 0 to become visible on a shared file system
+
+Base: starVLA/starVLA, branch starVLA_dev, commit eb4511803ed8, after starvla-0001.
+Upstream status: not proposed yet.
+
+LeRobotSingleDataset lets rank 0 alone write meta/stats_gr00t.json and
+meta/steps_data_index.pkl; the other ranks read them after a barrier. On NFS, a node that looked
+one of these files up before rank 0 wrote it keeps answering "no such file" from its lookup cache
+(30 s with the default mount options), so the other nodes of a multi-node run fail with
+FileNotFoundError right after the barrier. The readers now list the folder, which refreshes that
+answer, and wait for the file for up to two minutes before they read it.
+
+diff --git a/starVLA/dataloader/gr00t_lerobot/datasets.py b/starVLA/dataloader/gr00t_lerobot/datasets.py
+index 848b0e6..043300f 100644
+--- a/starVLA/dataloader/gr00t_lerobot/datasets.py
++++ b/starVLA/dataloader/gr00t_lerobot/datasets.py
+@@ -58,2 +58,3 @@ import pickle
+ import gc
++import time
+
+@@ -176,2 +177,21 @@ def _invalidate_legacy_stats_cache(stats_path: Path, reason: str) -> None:
+
++def _wait_for_shared_file(path: Path, timeout_s: float = 120.0) -> None:
++    """Wait until a cache file that rank 0 wrote is visible to this process.
++
++    On a shared file system such as NFS, a node that looked the file up before rank 0 wrote it
++    keeps answering "no such file" from its lookup cache, for 30 s with the default mount
++    options, although the barrier has passed. Listing the folder refreshes that answer. Returns
++    when the file is there or the time is up; the caller's own read then reports a missing file.
++    """
++    deadline = time.monotonic() + timeout_s
++    while True:
++        try:
++            os.listdir(path.parent)
++        except OSError:
++            pass
++        if path.exists() or time.monotonic() >= deadline:
++            return
++        time.sleep(1.0)
++
++
+ def _load_stats_cache(
+@@ -859,2 +879,3 @@ class LeRobotSingleDataset(Dataset):
+         if le_statistics is None:
++            _wait_for_shared_file(stats_path)
+             le_statistics = _load_stats_cache(
+@@ -1026,2 +1047,3 @@ class LeRobotSingleDataset(Dataset):
+         # ---------- read by all rank ----------
++        _wait_for_shared_file(steps_path)
+         with open(steps_path, "rb") as f:

@@ -1,0 +1,106 @@
+# 100% Open-Source Procedural 6-DOF Articulated-Arm PickBin Reference Example
+# Demonstrates:
+#   - Real 6-DOF revolute-joint robot + 2-finger parallel-jaw gripper (`MuJoCoArmKinematics`)
+#   - Reusable real-hardware execution primitives (`JointArrivalMonitor`, `PhysicalGripperGate`,
+#     `EmptyTableGuard`, `sample_diverse_bin_slots`, `verify_release_clears_container`)
+#   - High-fidelity MuJoCo backend helpers (`sim_helpers.py`: finite gripper speed, physical gripper ceiling,
+#     droop perturbation, oblique wall bleed, rim-straddle-proof container judge, end-of-episode park check)
+#   - Native `evaluation.stages` (`stage1` -> `export-trial` -> full `dev` -> `sealed` -> `freeze`)
+
+project:
+  name: "articulated_6dof_pickbin_demo"
+  description: >-
+    Open-source procedural 6-DOF articulated-arm tabletop PickBin reference: perceive tabletop boxes and
+    a hollow container strictly from calibrated RGB-D + joint encoders (zero privileged state), solve
+    real 6-DOF IK with wrist-limit radial-tilt fallback, clamp/release via physical gripper encoder gating,
+    place cleanly inside non-overlapping 2D container slots, and return to rest pose with gripper open.
+  paradigm_preference: "classical_rgbd"
+
+robot:
+  name: "procedural_6dof_arm"
+  model_path: "assets/arm_6dof_scene.xml"
+  kinematics_model_path: "assets/arm_6dof_robot.xml"
+  arm_count: 1
+  sides: ["right"]
+  dof_per_arm: 6
+  startup_q_deg: [90.0, -35.0, 130.0, 0.0, 85.0, 0.0]
+  park_rest_q_deg: [90.0, -35.0, 130.0, 0.0, 85.0, 0.0]
+  max_joint_vel_rad_s: 1.50
+  max_reach_radius_m: 0.62
+  gripper:
+    min_opening_m: 0.0
+    max_opening_m: 0.090
+    encoder_max_opening_m: 0.095
+    jaw_tip_offset_from_flange_m: 0.088
+  base_poses_world_m:
+    right: [0.0, -0.44, 0.0]
+
+assets:
+  mesh_dir: "assets"
+  hollow_mesh_patterns: ["bin"]
+  min_outward_normal_frac: 0.75
+  containers:
+    - name: "bin_shallow"
+      outer_length_m: 0.260
+      outer_width_m: 0.180
+      height_m: 0.080
+      wall_thickness_m: 0.003
+      floor_thickness_m: 0.003
+  items:
+    standard: ["item_red_box", "item_green_box"]
+
+sensors:
+  cameras:
+    - role: "front"
+      resolution: [320, 240]
+      sensor_model: "Procedural_RGBD"
+
+task:
+  workspace_roi:
+    x_m: [-0.36, 0.36]
+    y_m: [-0.22, 0.24]
+    table_nominal_z_m: 0.0
+  forbidden_behaviors:
+    - "Container tips over (>15 deg) or shifts excessively (>40 mm)"
+    - "Item straddles container rim"
+    - "Arm or gripper left unparked / half-closed at end of episode"
+
+policy_io:
+  observation_interface: "rgbd_joints"
+  action_interface: "joint_target"
+  control_hz: 50.0
+  hold_action: "measured_joints"
+
+evaluation:
+  backend: "backend.py:Articulated6DOFPickBinBackend"
+  max_episode_steps: 1300
+  stages:
+    stage1:
+      description: "Fast Stage-1 baseline hardware validation (nominal_pickbin only, 100% safety)"
+      regimes: ["nominal_pickbin"]
+      min_episode_pass_rate: 1.0
+      min_regime_pass_rate: 1.0
+      min_subgoal_rate: 1.0
+      required_safety_rate: 1.0
+  dev_regimes:
+    nominal_pickbin: [101, 102]
+    sim2real_perturbed: [201, 202]
+  sealed_regimes:
+    nominal_pickbin: [9101, 9102]
+    sim2real_perturbed: [9201, 9202]
+
+acceptance_criteria:
+  min_episode_pass_rate: 1.0
+  min_regime_pass_rate: 1.0
+  min_subgoal_rate: 1.0
+  required_safety_rate: 1.0
+  max_step_latency_ms: 80.0
+
+hardware:
+  mode: "sim_only"
+  transport: "hardware_mock_bridge.py:Mock6DOFHardwareTransport"
+  station_command_hz: 100.0
+  firmware_vel_limit_rad_s: 1.50
+  read_only_until_frozen: true
+  require_check_only_before_execute: true
+  auto_execute_on_real_hardware: false

@@ -1,0 +1,52 @@
+{
+  "materials": {
+    "gray_laminate": {
+      "file": "gray_laminate.png",
+      "dimensions": [
+        512,
+        256
+      ],
+      "roughness": 0.85
+    },
+    "natural_maple": {
+      "file": "natural_maple.png",
+      "dimensions": [
+        512,
+        256
+      ],
+      "roughness": 0.85
+    },
+    "pale_slate": {
+      "file": "pale_slate.png",
+      "dimensions": [
+        512,
+        256
+      ],
+      "roughness": 0.85
+    },
+    "sand_composite": {
+      "file": "sand_composite.png",
+      "dimensions": [
+        512,
+        256
+      ],
+      "roughness": 0.85
+    },
+    "soft_gray": {
+      "file": "soft_gray.png",
+      "dimensions": [
+        512,
+        256
+      ],
+      "roughness": 0.85
+    },
+    "white_oak": {
+      "file": "white_oak.png",
+      "dimensions": [
+        512,
+        256
+      ],
+      "roughness": 0.85
+    }
+  }
+}

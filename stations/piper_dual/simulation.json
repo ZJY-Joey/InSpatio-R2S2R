@@ -1,0 +1,104 @@
+{
+  "spec": "r2s2r.station_simulation/v0",
+  "notes": "How the PiPER dual-arm reference station is simulated when a world is assembled (r2s2r world). Link and joint names are those of the vendor description of the PiPER with the D435 wrist camera; the description itself is never changed.",
+  "physics_hz": 250,
+  "robot": {
+    "base_link": "base_link",
+    "gripper": {
+      "tool_link": "gripper_base",
+      "tool_point_m": [0.0, 0.0, 0.12],
+      "tcp_point_m": [0.0, 0.0, 0.138],
+      "max_opening_m": 0.1,
+      "fingers": {"gripper_joint1": 0.5, "gripper_joint2": -0.5},
+      "palm_link": "gripper_base",
+      "palm_decomposition": {
+        "max_convex_hulls": 64,
+        "hull_vertex_limit": 64,
+        "voxel_resolution": 1000000,
+        "shrink_wrap": true
+      },
+      "finger_contact": {
+        "static_friction": 0.7,
+        "dynamic_friction": 0.55,
+        "restitution": 0.05
+      },
+      "notes": "A recorded gripper value is the jaw opening in metres; each finger joint is driven to its factor times that opening. tool_point_m lies between the fingers for Stage-1 time windows and audits; tcp_point_m is JawTipMidpoint for IK experts."
+    },
+    "drives": {
+      "source": "Public reference PD position-drive parameters for the PiPER in Isaac Sim at a 4 ms physics step, the only values written onto the imported robot. They reproduce free joint motion. The gripper's stiffness in contact has not been identified with contact data: a jaw that closes freely as the real one does can still yield more, or less, than the real one when it pushes an object.",
+      "units": "As OpenUSD stores joint drives: revolute joints N*m/deg and N*m*s/deg, prismatic joints N/m and N*s/m.",
+      "left": {
+        "joint1": {"stiffness": 200.0, "damping": 8.944},
+        "joint2": {"stiffness": 170.0, "damping": 7.092},
+        "joint3": {"stiffness": 120.0, "damping": 5.181},
+        "joint4": {"stiffness": 80.0, "damping": 2.998},
+        "joint5": {"stiffness": 50.0, "damping": 2.268},
+        "joint6": {"stiffness": 20.0, "damping": 0.818},
+        "gripper_joint1": {"stiffness": 800.0, "damping": 20.0, "max_force": 10.0},
+        "gripper_joint2": {"stiffness": 800.0, "damping": 20.0, "max_force": 10.0}
+      },
+      "right": {
+        "joint1": {"stiffness": 200.0, "damping": 8.014},
+        "joint2": {"stiffness": 170.0, "damping": 6.576},
+        "joint3": {"stiffness": 120.0, "damping": 4.969},
+        "joint4": {"stiffness": 80.0, "damping": 2.838},
+        "joint5": {"stiffness": 50.0, "damping": 2.107},
+        "joint6": {"stiffness": 20.0, "damping": 0.787},
+        "gripper_joint1": {"stiffness": 800.0, "damping": 20.0, "max_force": 10.0},
+        "gripper_joint2": {"stiffness": 800.0, "damping": 20.0, "max_force": 10.0}
+      }
+    },
+    "looks_source": "How the arm's visual materials look, as overrides in the station layer; the description and the robot's physics are not touched. Fitted on 2026-12-03 to the pixels of this station's three cameras in six calibration captures (joints known, an arm in view) and checked on four more: per material group the diffuse colour (linear RGB) that brings the render to the real pixels after each camera's colour response; the roughness among 0.3, 0.5 and 0.8 and, for the dark parts, metallic 0 or 1, each changed only where the change is better by more than a grey level on the group's pixels. The values are what these cameras record under the render's linear tone mapping, white balance included, not measured reflectances: the dark housings of the forearm, the wrist and the hand come out closer as metal because a dielectric's glare under the simulated lights is brighter than these parts are in the real images. Patterns follow the names Isaac Sim's URDF importer (6.2) gives the vendor description's parts: on the two long links tn__Material__1_* and tn__Material__4_* are the dark housings and tn__Material0* the bare metal tube; tn__a0* are the grip plates of the fingers, which the description leaves white; a rule without a material pattern covers every material of its link. The small trim parts of the two long links are seen on too few pixels and keep the description's colours; base_link and link1 are out of every camera's view and take the values of the next housing.",
+    "looks": [
+      {"prim": "*/base_link/base_link/*", "diffuse": [0.01, 0.026, 0.024], "roughness": 0.5},
+      {"prim": "*/link1/link1/*", "diffuse": [0.01, 0.026, 0.024], "roughness": 0.5},
+      {"prim": "*/link2/link2/*", "material": "tn__Material__1_*", "diffuse": [0.01, 0.026, 0.024], "roughness": 0.5},
+      {"prim": "*/link2/link2/*", "material": "tn__Material__4_*", "diffuse": [0.01, 0.026, 0.024], "roughness": 0.5},
+      {"prim": "*/link2/link2/*", "material": "tn__Material0*", "diffuse": [0.074, 0.139, 0.138], "roughness": 0.8},
+      {"prim": "*/link3/link3/*", "material": "tn__Material__1_*", "diffuse": [0.012, 0.018, 0.022], "roughness": 0.8, "metallic": 1.0},
+      {"prim": "*/link3/link3/*", "material": "tn__Material__4_*", "diffuse": [0.012, 0.018, 0.022], "roughness": 0.8, "metallic": 1.0},
+      {"prim": "*/link3/link3/*", "material": "tn__Material0*", "diffuse": [0.098, 0.22, 0.231], "roughness": 0.5},
+      {"prim": "*/link4/link4/*", "diffuse": [0.012, 0.017, 0.02], "roughness": 0.8, "metallic": 1.0},
+      {"prim": "*/link5/link5/*", "diffuse": [0.012, 0.017, 0.02], "roughness": 0.8, "metallic": 1.0},
+      {"prim": "*/link6/link6/*", "diffuse": [0.012, 0.017, 0.02], "roughness": 0.8, "metallic": 1.0},
+      {"prim": "*/gripper_base/gripper_base/*", "material": "tn__Material0*", "diffuse": [0.011, 0.015, 0.016], "roughness": 0.8, "metallic": 1.0},
+      {"prim": "*/gripper_base/gripper_base/*", "material": "tn__Material__2_*", "diffuse": [0.011, 0.015, 0.016], "roughness": 0.8, "metallic": 1.0},
+      {"prim": "*/gripper_link?/gripper_link?/*", "diffuse": [0.01, 0.01, 0.01], "roughness": 0.8},
+      {"prim": "*/gripper_link?/gripper_link?/*", "material": "tn__a0*", "diffuse": [0.015, 0.025, 0.022], "roughness": 0.8},
+      {"prim": "*/realsense_mid_stand/*", "diffuse": [0.01, 0.01, 0.013], "roughness": 0.8},
+      {"prim": "*/d435/*", "diffuse": [0.138, 0.219, 0.197], "roughness": 0.5}
+    ]
+  },
+  "cameras": {"front": "cam_high", "left": "cam_left_wrist", "right": "cam_right_wrist"},
+  "dataset": {
+    "arms": {"left": "left", "right": "right"},
+    "gripper_axis": "gripper",
+    "notes": "An arm's axes in a dataset's state and action vectors are named <prefix>.<axis>, joints base first, the gripper opening last."
+  },
+  "table": {
+    "frame": "bases",
+    "corners_m": [[-0.54, -0.15], [0.59, -0.15], [0.59, 1.116], [-0.54, 1.116]],
+    "static_friction": 0.9,
+    "dynamic_friction": 0.8,
+    "restitution": 0.0,
+    "notes": "The table top is the calibration's z = 0 plane. corners_m: four corners, counter-clockwise seen from above, in the frame that 'frame' names: 'bases' is the frame of station.json (origin midway between the arm bases, x toward the right arm, y forward), 'world' the calibration's. This outline is the reference station's own table, measured on its camera images through the calibration: left edge -0.54, right edge 0.59, far edge 1.116; the near edge lies behind the arms, out of every camera's view, and is assumed. Without corners_m the slab is a square of size_m (2 m unless given) centred between the arm bases, and whatever the front camera sees beyond the real table goes into the table's texture. Friction is a prior, not measured."
+  },
+  "surroundings": {
+    "floor_rgb": [0.01, 0.01, 0.01],
+    "panels": [],
+    "notes": "Stand-ins for what the cameras see beyond the table; matte, and pictures only (nothing collides with them). floor_rgb (linear RGB) is the floor below the table, which is what the views show beyond the table's edges: dark here, as a plain backdrop. panels are upright rectangles for a wall or a partition next to the table, each with foot_m (the two ends of its foot line, in the table's frame), height_m (how far it rises above the table; it reaches down to the floor) and rgb (linear RGB). None are listed here: a wall belongs to a room, not to the station, as in station.json. Keep the panels of your room in a copy of this file for your own station, pass that copy to r2s2r world station --simulation, and fit a panel's colour to the fixed camera's pixels as the robot looks are fitted."
+  },
+  "lights": {"dome": 300.0, "panel": 1500.0},
+  "collect": {
+    "origin_in_bases_m": [0.0, 0.52],
+    "robot_name": "piper_dual",
+    "scene_name": "workcell_sh",
+    "arm_prims": {"left": "LeftRobot", "right": "RightRobot"},
+    "camera_names": {"front": "top", "left": "left_wrist", "right": "right_wrist"},
+    "wrist_camera_mount_link": "camera_link",
+    "head_camera_mount": "top_Mount",
+    "head_camera_housing": "GlobalD435",
+    "camera_prim_name": "Camera_640x480",
+    "walls": {"left": "LeftWall", "back": "Backdrop"}
+  }
+}

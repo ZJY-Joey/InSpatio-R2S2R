@@ -1,0 +1,357 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "inspatio-r2s2r"
+dynamic = ["version"]
+description = "Open-source Real2Sim2Real system for robot manipulation: quality-checked worlds, simulation data, policy training and safe real-robot deployment."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md", "third_party.yaml"]
+# StarVLA runs on 3.10. The reference station, Isaac Sim 6.2 and CI use 3.12.
+requires-python = ">=3.10"
+authors = [{ name = "InSpatio" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  # Keep source releases off PyPI.
+  "Private :: Do Not Upload",
+]
+# The core stays light: no torch, no simulators. Pydantic validates the versioned contracts.
+dependencies = ["pydantic>=2.10,<3"]
+
+[project.optional-dependencies]
+# One extra per machine role (see README.md, "Choose your machine role"). Every dependency is
+# registered in third_party.yaml, which CI checks.
+# Code-as-policy harness (`r2s2r code-policy ...`), the desktop quickstart and the tabletop product
+# checks of r2s2r world: MuJoCo on CPU.
+mujoco = ["mujoco>=3.3", "numpy>=1.26,<3", "scipy>=1.11", "pyyaml>=6"]
+# World building (r2s2r world), the part that runs outside Isaac Sim. Isaac Sim itself is the user's.
+real2sim = ["av>=12.3", "numpy>=1.26,<3", "opencv-python-headless>=4.8,<5", "pillow>=10", "pyarrow>=14.0.1", "scipy>=1.11", "trimesh>=4.11,<6"]
+# Station PC: must never pull in torch (CI job "Clean station install"). These are the versions the
+# PiPER reference station runs (Python 3.12, ROS 2 Jazzy). The
+# full verified set, including transitive packages, is requirements/station.txt.
+runtime = [
+  "addict>=2.4.0",
+  "av>=17.1.0",
+  "h5py==3.13.0",
+  "imageio==2.37.3",
+  "imageio-ffmpeg==0.6.0",
+  "jax==0.6.2",
+  "jaxlib==0.6.2",
+  "jaxls @ git+https://github.com/brentyi/jaxls.git@50a58be88c5ef74532f09e3f55268b4f02c490e3",
+  "msgpack==1.1.2",
+  "mcap==1.4.0",
+  "numpy==2.4.6",
+  "opencv-python==4.14.0.94",
+  "pillow==12.2.0",
+  "psutil==7.1.0",
+  "pyarrow==23.0.0",
+  "pycollada==0.9.3",
+  "pydantic==2.11.7",
+  "pyroki @ git+https://github.com/chungmin99/pyroki.git@388e43e1fc0d0ee382968d3dd72970fd62a0450c",
+  "pyyaml>=6.0.3",
+  "pyzmq>=25.0.0",
+  "rich>=13,<15",
+  "scipy==1.17.1",
+  "tqdm==4.67.3",
+  "trimesh==4.11.5",
+  "viser==1.0.26",
+  "websockets==13.1",
+  "yourdfpy==0.0.60",
+]
+# PiPER driver (SocketCAN) and the RealSense cameras of the reference station.
+piper = [
+  "piper-sdk==0.6.2",
+  "python-can==4.6.1",
+  "pyrealsense2==2.58.3.10794; sys_platform == 'linux'",
+]
+# Station calibration capture (r2s2r piper): the direct PiPER driver and the cameras' colour
+# streams. pyAgxArm is installed from its repository (third_party.yaml).
+capture = [
+  "numpy>=1.26,<3",
+  "opencv-python-headless>=4.14,<5",  # ChArUco corner accuracy: its tests fail on 4.10
+]
+# Developer and CI tools.
+dev = [
+  "hatchling>=1.27",  # Build the archives in the offline distribution tests.
+  "ruff>=0.17",
+  "pytest>=9",
+  "import-linter>=2.17",
+  "pyyaml>=6",
+  "pre-commit>=4",
+]
+
+[project.scripts]
+r2s2r = "r2s2r.cli.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/inspatio/InSpatio-R2S2R"
+
+[tool.hatch.version]
+path = "src/r2s2r/__init__.py"
+
+[tool.hatch.metadata]
+# jaxls and pyroki have no PyPI release; they are pinned to commits.
+allow-direct-references = true
+
+[tool.hatch.build]
+# Exclude installed assets from both archives even when building without Git ignore files.
+# Match the temporary .partial siblings left by interrupted copies too.
+exclude = [
+  "/src/r2s2r/deploy/robots/models/zoo/*/assets/**/*.urdf*",
+  "/src/r2s2r/deploy/robots/models/zoo/*/assets/**/meshes/**",
+  "/examples/02_piper_workcell/code_policy_piper_retail/assets/*.xml*",
+  "/examples/02_piper_workcell/code_policy_piper_retail/assets/items_catalog.json*",
+  "/examples/02_piper_workcell/code_policy_piper_retail/assets/cases_220_dev.json*",
+  "/examples/02_piper_workcell/code_policy_piper_retail/assets/.fetch-*/**",
+  "/examples/02_piper_workcell/code_policy_piper_retail/assets/meshes/**",
+  "/examples/02_piper_workcell/code_policy_piper_retail/assets/legacy/**",
+  "/examples/02_piper_workcell/code_policy_piper_retail/assets/photo-pipeline-v2-selected-mjcf.zip*",
+  "/examples/02_piper_workcell/code_policy_piper_retail/evaluation_only/**",
+  "/examples/02_piper_workcell/code_policy_piper_retail/runs/**",
+  "/examples/02_piper_workcell/code_policy_piper_retail/trials/**",
+  "/examples/02_piper_workcell/code_policy_piper_retail/deliverables/**",
+  # Never package local files left at former deployment paths.
+  "/examples/02_real_robot_deployment/**",
+  "/examples/03_real_robot_deployment/**",
+  "/MUJOCO_LOG.TXT",
+  "/tests/fixtures/agilex_dataset/**",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/r2s2r"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests", "tools"]
+
+[tool.ruff.lint]
+select = [
+  "E",    # pycodestyle errors
+  "W",    # pycodestyle warnings
+  "F",    # pyflakes
+  "I",    # import sorting
+  "B",    # bugbear
+  "UP",   # pyupgrade
+  "N",    # naming
+  "SIM",  # simplifications
+  "C4",   # comprehensions
+  "PTH",  # pathlib instead of os.path
+  "T20",  # no print in library code; use logging
+  "TID",  # tidy imports and banned APIs
+  "RUF",  # ruff-specific rules
+  "S102", # exec
+  "S307", # eval
+  "S506", # unsafe yaml.load
+]
+ignore = [
+  "E501", # line length is handled by the formatter
+  # PEP 695 (Python 3.12): `type X = ...` makes a TypeAliasType at run time instead of the alias
+  # itself, so type aliases and generic classes and functions keep their earlier spelling.
+  "UP040", "UP046", "UP047",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["T20"]
+"tools/**" = ["T20"]
+"examples/**" = ["T20"]
+# Station software adapted from an upstream project (third_party.yaml) and verified on the PiPER
+# reference station. It keeps the code as it ran on the robot; the rules below are the ones it does
+# not meet yet. Remove a rule from a list once the code under that path passes it.
+"src/r2s2r/deploy/**" = [
+  "C408",   # dict(...) calls, the idiom of the .py configs and of code that builds them
+  "T20",    # the start script reads lines these processes print (for example "READY ALL")
+  "UP042",  # `class X(str, Enum)` stays: StrEnum changes what str() and format() return
+  "B905", "N806", "N818", "PTH123", "RUF003", "RUF005", "RUF012", "RUF046",
+  "SIM102", "SIM105", "SIM108", "SIM115", "SIM118", "SIM401",
+]
+# Existing exceptions used by the moved harness, limited to the files that need them.
+"src/r2s2r/code_policy/assets/new_task/hardware_bridge_template.py" = ["RUF003", "T20"]
+"src/r2s2r/code_policy/commands.py" = ["T20"]
+"src/r2s2r/code_policy/evaluate.py" = ["RUF046", "SIM105", "T20"]
+"src/r2s2r/code_policy/real_worker.py" = ["SIM102", "SIM105", "T20"]
+"src/r2s2r/code_policy/transports/http_100hz.py" = ["B905", "RUF046", "T20"]
+"src/r2s2r/code_policy/transports/piper.py" = ["B905", "N806", "RUF046", "SIM105", "T20"]
+"tests/unit/serve/test_starvla_server.py" = ["RUF012"]
+"src/r2s2r/deploy/**/configs/**" = ["RUF001"]
+# The four-arm PiPER ROS 2 driver moved from src/r2s2r/deploy/ unchanged; it keeps the exceptions it
+# had there.
+"src/r2s2r/hardware/piper/ros2/**" = [
+  "C408", "T20", "UP042",
+  "B905", "N806", "N818", "PTH123", "RUF003", "RUF005", "RUF012", "RUF046",
+  "SIM102", "SIM105", "SIM108", "SIM115", "SIM118", "SIM401",
+]
+# The config loader executes .py config files, which is how those configs work; it only ever
+# loads files from this repository and from the station's own disk.
+"src/r2s2r/deploy/core/cfg/**" = ["S102", "S307", "S506", "PTH", "SIM", "C416", "N805"]
+"tests/unit/deploy/**" = [
+  "C408", "E402", "N818", "RUF001", "RUF002", "RUF003", "RUF005", "RUF007", "RUF012", "RUF015",
+  "RUF043", "RUF046",
+  "TID251",  # one test uses pickle as an in-memory stand-in for the wire serializers
+]
+"examples/02_piper_workcell/**" = ["SIM105"]
+# Collection code (collect, simulators.isaac, tasks, tools/collect and its
+# tests). Its comments and messages are English; the Chinese left is data (RUF001-RUF003): the task
+# instruction every dataset holds, layout notes written into records, strings the tools write into
+# asset files and test inputs. The other entries keep the stdout reports of the collection commands
+# (T20), Isaac Lab @configclass fields (RUF012: configclass copies these defaults per instance,
+# ClassVar would make them class attributes), the experts' exception names (N818) and a loop
+# variable read after its loop, as the number of rejected layouts (B007).
+"src/r2s2r/tasks/pick_place_basket/task_cfg.py" = ["RUF001", "RUF002", "RUF003", "RUF012"]
+"src/r2s2r/tasks/pick_place_basket/mdp/layout.py" = ["RUF001", "RUF002", "RUF003", "B007"]
+"tools/collect/**" = ["RUF001", "RUF002", "RUF003"]
+"tests/unit/collect/**" = ["RUF001", "RUF002", "RUF003"]
+"src/r2s2r/collect/pipeline/{clean,finalize,physics,plan,render,status}.py" = ["T20"]
+"src/r2s2r/collect/experts/context.py" = ["N818"]
+"src/r2s2r/simulators/isaac/assets/robots/piper_dual/mdp/camera.py" = ["T20"]
+"src/r2s2r/simulators/isaac/assets/scenes/workcell_sh/scene_cfg.py" = ["RUF012"]
+"src/r2s2r/simulators/isaac/base_cfg.py" = ["RUF012"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "parents"
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"pickle".msg = "No pickle in anything we serve or publish (AGENTS.md rule 12). Use safetensors, JSON or msgpack."
+"cloudpickle".msg = "No pickle (AGENTS.md rule 12)."
+"dill".msg = "No pickle (AGENTS.md rule 12)."
+"torch.load".msg = "Load weights from safetensors (AGENTS.md rule 12)."
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+# Jazzy's launch collectors import sibling test files before pytest selects a module.
+# An Isaac-only module's importorskip then hides every fast collect test. This suite
+# uses ordinary pytest modules, including for tests that import ROS messages.
+addopts = [
+  "-ra", "--strict-markers", "--strict-config", "--import-mode=importlib",
+  "-p", "no:launch_testing", "-p", "no:launch_ros",
+]
+markers = [
+  "fast: CPU only, no simulator, no network; run locally before every pull request",
+  "mujoco: needs MuJoCo; run locally before every pull request",
+  "isaac: needs Isaac Sim / Isaac Lab; internal machines only",
+  "gpu: needs a CUDA GPU; internal machines only",
+  "real: drives real hardware; internal machines only, with an operator present",
+]
+
+# Import boundaries from the directory conventions, section 6. Run lint-imports.
+[tool.importlinter]
+root_packages = ["r2s2r"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "layers"
+name = "Five layers (in layer 5, cli above eval above tasks): lower layers never import higher ones; stage modules are independent"
+type = "layers"
+layers = [
+  "r2s2r.cli",
+  "r2s2r.eval",
+  "r2s2r.tasks",
+  "r2s2r.real2sim | r2s2r.collect | r2s2r.train | r2s2r.serve | r2s2r.deploy | r2s2r.code_policy",
+  "r2s2r.simulators | r2s2r.policies | r2s2r.hardware",
+  "r2s2r.datasets",
+  "r2s2r.contracts",
+]
+
+[[tool.importlinter.contracts]]
+id = "station"
+name = "Station side never imports torch, policies, training, the policy server, the code-policy harness or the simulation evaluation"
+type = "forbidden"
+source_modules = [
+  "r2s2r.deploy",
+  "r2s2r.hardware",
+]
+forbidden_modules = [
+  "torch",
+  "r2s2r.policies",
+  "r2s2r.train",
+  "r2s2r.serve",
+  "r2s2r.code_policy",
+  "r2s2r.eval",
+]
+
+[[tool.importlinter.contracts]]
+id = "light-core"
+name = "Contracts and dataset I/O stay free of torch and simulators"
+type = "forbidden"
+source_modules = [
+  "r2s2r.contracts",
+  "r2s2r.datasets",
+]
+forbidden_modules = [
+  "torch",
+  "isaaclab",
+  "isaacsim",
+  "mujoco",
+]
+
+[[tool.importlinter.contracts]]
+id = "real2sim-sublayers"
+name = "Inside real2sim: importers, then calibration and capture, then assembly, then qc"
+type = "layers"
+containers = ["r2s2r.real2sim"]
+layers = [
+  "qc",
+  "assembly",
+  "calibration | capture",
+  "importers",
+]
+exhaustive = true
+
+[[tool.importlinter.contracts]]
+id = "isaac-sublayers"
+name = "Inside simulators.isaac: common, then assets, then base_cfg"
+type = "layers"
+containers = ["r2s2r.simulators.isaac"]
+layers = [
+  "base_cfg",
+  "assets",
+  "common",
+]
+exhaustive = true
+
+[[tool.importlinter.contracts]]
+id = "collect-sublayers"
+name = "Inside collect: experts, then pipeline, then acceptance"
+type = "layers"
+containers = ["r2s2r.collect"]
+layers = [
+  "acceptance",
+  "pipeline",
+  "experts",
+]
+exhaustive = true
+
+[[tool.importlinter.contracts]]
+id = "experts-sublayers"
+name = "Inside collect.experts: context and motion, then planning, then skills and adapters"
+type = "layers"
+containers = ["r2s2r.collect.experts"]
+layers = [
+  "skills | adapters",
+  "planning",
+  "context | motion",
+]
+exhaustive = true
+
+[[tool.importlinter.contracts]]
+id = "deploy-sublayers"
+name = "Inside deploy: core, then robots, runtime, ui and station"
+type = "layers"
+containers = ["r2s2r.deploy"]
+layers = [
+  "station",
+  "ui",
+  "runtime",
+  "robots",
+  "core",
+]
+exhaustive = true

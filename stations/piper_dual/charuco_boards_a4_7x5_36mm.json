@@ -1,0 +1,10 @@
+{
+  "spec": "r2s2r.charuco_board_set/v0",
+  "notes": "Four A4 ChArUco boards that can lie on the table together: 7x5 squares of 36 mm, 26 mm markers, each board with 17 markers of its own from DICT_4X4_100. Board A carries the same markers as charuco_a4_7x5_36mm.json (DICT_4X4_50 is the first 50 markers of DICT_4X4_100). Print with `r2s2r piper print-boards`; lay every board flat on the table, all inside the front camera's view, and do not move any of them during a recording.",
+  "boards": {
+    "A": {"type": "charuco", "squares_x": 7, "squares_y": 5, "square_length_m": 0.036, "marker_length_m": 0.026, "dictionary": "DICT_4X4_100", "first_marker_id": 0, "thickness_m": 0.0},
+    "B": {"type": "charuco", "squares_x": 7, "squares_y": 5, "square_length_m": 0.036, "marker_length_m": 0.026, "dictionary": "DICT_4X4_100", "first_marker_id": 17, "thickness_m": 0.0},
+    "C": {"type": "charuco", "squares_x": 7, "squares_y": 5, "square_length_m": 0.036, "marker_length_m": 0.026, "dictionary": "DICT_4X4_100", "first_marker_id": 34, "thickness_m": 0.0},
+    "D": {"type": "charuco", "squares_x": 7, "squares_y": 5, "square_length_m": 0.036, "marker_length_m": 0.026, "dictionary": "DICT_4X4_100", "first_marker_id": 51, "thickness_m": 0.0}
+  }
+}

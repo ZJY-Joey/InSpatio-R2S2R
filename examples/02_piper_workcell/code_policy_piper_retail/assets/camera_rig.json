@@ -1,0 +1,750 @@
+{
+  "default_profile": "hd",
+  "cameras": {
+    "top": {
+      "serial": "<CAMERA_SERIAL>",
+      "T_world_optical": [
+        [
+          0.9970597540878975,
+          0.05965075909823023,
+          -0.048100246539793605,
+          -0.006259130429985771
+        ],
+        [
+          0.07632233452024142,
+          -0.7170530447888063,
+          0.6928274187793695,
+          -0.5280749316772044
+        ],
+        [
+          0.006837253217805455,
+          -0.6944614589004262,
+          -0.7194974176953861,
+          0.723998367850593
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_optical_world": [
+        [
+          0.9970597540878947,
+          0.07632233452024124,
+          0.006837253217805577,
+          0.04159447846427436
+        ],
+        [
+          0.059650759098230054,
+          -0.7170530447888054,
+          -0.6944614589004253,
+          0.12450458702471322
+        ],
+        [
+          -0.04810024653979362,
+          0.6928274187793686,
+          -0.7194974176953849,
+          0.886478682203377
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "profiles": {
+        "hd": {
+          "prim_path": "/World/top_Mount/OpticalFrame/Camera",
+          "resolution_wh": [
+            1920,
+            1080
+          ],
+          "K": [
+            [
+              1359.376953125,
+              0,
+              952.524658203125
+            ],
+            [
+              0,
+              1359.48974609375,
+              571.388427734375
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "D": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "device-reported; not independently recalibrated",
+          "focal_length_mm": 18.0,
+          "source_render_clipping_range_m": [
+            0.009999999776482582,
+            20.0
+          ],
+          "render_clipping_range_m": [
+            0.009999999776482582,
+            20.0
+          ]
+        },
+        "vga": {
+          "prim_path": "/World/top_Mount/OpticalFrame/Camera_640x480",
+          "resolution_wh": [
+            640,
+            480
+          ],
+          "K": [
+            [
+              604.1675415039062,
+              0,
+              316.6776123046875
+            ],
+            [
+              0,
+              604.2176513671875,
+              253.95040893554688
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "D": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "device-reported; not independently recalibrated",
+          "focal_length_mm": 18.0,
+          "source_render_clipping_range_m": [
+            0.009999999776482582,
+            20.0
+          ],
+          "render_clipping_range_m": [
+            0.009999999776482582,
+            20.0
+          ]
+        }
+      },
+      "T_rightbase_optical": [
+        [
+          -0.011876619417977404,
+          -0.7296503104221594,
+          0.6837173176189466,
+          0.008294001442608834
+        ],
+        [
+          -0.9998290623713049,
+          -0.0010241946766053728,
+          -0.018460689667026357,
+          0.3352992217525297
+        ],
+        [
+          0.014170107583161163,
+          -0.6838196951873433,
+          -0.7295134217579349,
+          0.7257197228505748
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_leftbase_optical": [
+        [
+          -0.009550260959448538,
+          -0.7364609581533346,
+          0.6764126326669831,
+          0.011178247051502943
+        ],
+        [
+          -0.9998613334081083,
+          -0.002195459530271117,
+          -0.0165073896425248,
+          -0.264598470781817
+        ],
+        [
+          0.013642084553528753,
+          -0.6764764867113441,
+          -0.7363378684107661,
+          0.720251912366493
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_board_optical": [
+        [
+          0.013963054429852515,
+          -0.7167003134200425,
+          0.6972414889079701,
+          -0.4309779419522012
+        ],
+        [
+          0.9998776923580591,
+          0.01492114674112526,
+          -0.004686118292755849,
+          0.08475853439932643
+        ],
+        [
+          -0.0070451001208549704,
+          0.6972216434703844,
+          0.7168210002788317,
+          -0.7206964955683601
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "extrinsic_status": "RIGID_APRILGRID_RIGHT_WRIST_ANCHORED_20261118",
+      "calibration": {
+        "date": "2026-11-18",
+        "method": "Fixed AprilTag grid, multiple right-arm poses, existing right hand-eye held fixed",
+        "reference": "Existing right base and right hand-eye; historical T_model_board unchanged",
+        "T_world_calibration_board": [
+          [
+            0.9967796034369958,
+            -0.08018938397952562,
+            -0.0002913227967781813,
+            -0.2892473774622789
+          ],
+          [
+            0.08018987665390556,
+            0.9967760382447657,
+            0.0026670701718779274,
+            -0.28772791807672704
+          ],
+          [
+            7.651286910975446e-05,
+            -0.0026818422874033652,
+            0.9999964009273874,
+            0.016763502597758644
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "tag_size_m": 0.11,
+        "tag_gap_m": 0.033,
+        "family": "tag36h11",
+        "black_border_bits": 2,
+        "dimensions_independently_measured": false,
+        "validation": {
+          "before": {
+            "rms_px": 8.655197327164172,
+            "per_view_px": {
+              "right_04": 6.923790655652506,
+              "right_09": 10.03978866013136,
+              "right_14": 8.717860341451125
+            }
+          },
+          "after": {
+            "rms_px": 5.714580703075687,
+            "per_view_px": {
+              "right_04": 4.945502802196157,
+              "right_09": 7.616442622344351,
+              "right_14": 3.93714384419738
+            }
+          },
+          "metric": "Observed right-wrist board pose propagated by measured q/FK to head; 3 reserved poses, RMS pixel Euclidean error, 1920x1080"
+        }
+      },
+      "calibration_20261118_rigid": {
+        "status": "2026-11-18 rigid AprilGrid; existing right hand-eye/base anchored; 3 validation poses improve; nominal label dimensions",
+        "result": "../../supporting_data/calibration/rigid_board_20261118/result.json"
+      }
+    },
+    "right_wrist": {
+      "serial": "<CAMERA_SERIAL>",
+      "T_world_optical": [
+        [
+          0.9949636308097204,
+          -0.03314904346363559,
+          -0.09459658705993046,
+          0.31566704786656025
+        ],
+        [
+          0.08152082776724937,
+          -0.2815218862291857,
+          0.9560856563164754,
+          -0.4167444698259515
+        ],
+        [
+          -0.05832433459614849,
+          -0.9589820480548155,
+          -0.27740170061214336,
+          0.29054473361077426
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_optical_world": [
+        [
+          0.9949636308097178,
+          0.08152082776724918,
+          -0.05832433459614826,
+          -0.2631580496663992
+        ],
+        [
+          -0.03314904346363564,
+          -0.28152188622918556,
+          -0.9589820480548145,
+          0.17176855515838324
+        ],
+        [
+          -0.09459658705993029,
+          0.9560856563164738,
+          -0.27740170061214287,
+          0.5089020385327968
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "profiles": {
+        "hd": {
+          "prim_path": "/World/RightRobot/camera_link/SensorRig/OpticalFrame/Camera",
+          "resolution_wh": [
+            1920,
+            1080
+          ],
+          "K": [
+            [
+              1359.0738525390625,
+              0,
+              961.1908569335938
+            ],
+            [
+              0,
+              1359.5067138671875,
+              581.1155395507812
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "D": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "device-reported; not independently recalibrated",
+          "focal_length_mm": 18.0,
+          "source_prim_path": "/World/RightRobot/link6/WristMount/OpticalFrame/Camera",
+          "source_render_clipping_range_m": [
+            0.009999999776482582,
+            20.0
+          ],
+          "render_clipping_range_m": [
+            0.02,
+            20.0
+          ]
+        },
+        "vga": {
+          "prim_path": "/World/RightRobot/camera_link/SensorRig/OpticalFrame/Camera_640x480",
+          "resolution_wh": [
+            640,
+            480
+          ],
+          "K": [
+            [
+              604.0328369140625,
+              0,
+              320.529296875
+            ],
+            [
+              0,
+              604.2252197265625,
+              258.2735900878906
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "D": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "device-reported; not independently recalibrated",
+          "focal_length_mm": 18.0,
+          "source_prim_path": "/World/RightRobot/link6/WristMount/OpticalFrame/Camera_640x480",
+          "source_render_clipping_range_m": [
+            0.009999999776482582,
+            20.0
+          ],
+          "render_clipping_range_m": [
+            0.02,
+            20.0
+          ]
+        }
+      },
+      "T_link6_optical": [
+        [
+          0.0502359654036163,
+          0.9264033736842727,
+          0.37316636639220857,
+          -0.07766255033042961
+        ],
+        [
+          -0.9986669584257131,
+          0.051031178547740974,
+          0.007754028937473678,
+          0.0017004450782775009
+        ],
+        [
+          -0.011859760904051414,
+          -0.3730584512411238,
+          0.9277320399926223,
+          0.03505195248356076
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "extrinsic_status": "IMPROVED_CANDIDATE_WITH_TRANSLATION_PRIORS_NOT_FULL_METROLOGY",
+      "calibration_method": "translation_fixed",
+      "translation_prior": "R5 position prior; bounds are exploratory, not measured uncertainty",
+      "calibration_20261118_rigid": {
+        "status": "2026-11-18 multi-pose validated; existing extrinsics retained because full refit worsens validation",
+        "result": "../../supporting_data/calibration/rigid_board_20261118/result.json"
+      }
+    },
+    "left_wrist": {
+      "serial": "<CAMERA_SERIAL>",
+      "T_world_optical": [
+        [
+          0.9945655315567027,
+          -0.023980152188199842,
+          -0.10131315679795753,
+          -0.2800161662102658
+        ],
+        [
+          0.09193821760477174,
+          -0.25434039134044384,
+          0.9627348178374192,
+          -0.46354197859276763
+        ],
+        [
+          -0.04885455539654854,
+          -0.9668174169065338,
+          -0.2507534940597737,
+          0.2987506542610988
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_optical_world": [
+        [
+          0.9945655315566992,
+          0.0919382176047714,
+          -0.048854555396548274,
+          0.33570698087654416
+        ],
+        [
+          -0.023980152188199877,
+          -0.25434039134044356,
+          -0.9668174169065321,
+          0.16422505733296555
+        ],
+        [
+          -0.10131315679795744,
+          0.962734817837418,
+          -0.25075349405977326,
+          0.49281145097589474
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "profiles": {
+        "hd": {
+          "prim_path": "/World/LeftRobot/camera_link/SensorRig/OpticalFrame/Camera",
+          "resolution_wh": [
+            1920,
+            1080
+          ],
+          "K": [
+            [
+              1360.3492431640625,
+              0,
+              964.0264892578125
+            ],
+            [
+              0,
+              1360.439208984375,
+              569.803955078125
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "D": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "device-reported; not independently recalibrated",
+          "focal_length_mm": 18.0,
+          "source_prim_path": "/World/LeftRobot/link6/WristMount/OpticalFrame/Camera",
+          "source_render_clipping_range_m": [
+            0.009999999776482582,
+            20.0
+          ],
+          "render_clipping_range_m": [
+            0.02,
+            20
+          ]
+        },
+        "vga": {
+          "prim_path": "/World/LeftRobot/camera_link/SensorRig/OpticalFrame/Camera_640x480",
+          "resolution_wh": [
+            640,
+            480
+          ],
+          "K": [
+            [
+              604.5996704101562,
+              0,
+              321.78955078125
+            ],
+            [
+              0,
+              604.6396484375,
+              253.24618530273438
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "D": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "source": "device-reported; not independently recalibrated",
+          "focal_length_mm": 18.0,
+          "source_prim_path": "/World/LeftRobot/link6/WristMount/OpticalFrame/Camera_640x480",
+          "source_render_clipping_range_m": [
+            0.009999999776482582,
+            20.0
+          ],
+          "render_clipping_range_m": [
+            0.02,
+            20
+          ]
+        }
+      },
+      "T_link6_optical": [
+        [
+          0.04268913067439811,
+          0.9329585853461397,
+          0.357443584571319,
+          -0.07492357701104092
+        ],
+        [
+          -0.9990877696979155,
+          0.0394604977904674,
+          0.01632475280589077,
+          -0.00021870553628875405
+        ],
+        [
+          0.0011254165047160092,
+          -0.3578144032079452,
+          0.9337920466006512,
+          0.03903147249232012
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "extrinsic_status": "RIGID_APRILGRID_CROSS_VALIDATED_20261118",
+      "calibration_method": "rigid_aprilgrid_full_hand_eye",
+      "calibration_20261118_rigid": {
+        "status": "2026-11-18 rigid AprilGrid full hand-eye and left base jointly selected; 3 validation poses improve; residual pose dependence remains",
+        "result": "../../supporting_data/calibration/rigid_board_20261118/result.json",
+        "validation_rms_px": 8.514520683418029
+      }
+    }
+  },
+  "conventions": "column vectors; T_A_B maps B to A; USD row matrix = transpose(T); T_world_USD_camera = T_world_optical @ diag(1,-1,-1,1)",
+  "appearance_note": "Native per-camera grade retained in provenance/hd_camera_rig.json; normal viewport does not apply that grade",
+  "robot_bases": {
+    "right": [
+      [
+        -0.08825286567022293,
+        -0.9960624493235113,
+        0.008427855518665374,
+        0.3223355420690587
+      ],
+      [
+        0.9959896297398072,
+        -0.08836495822093846,
+        -0.014010410749667745,
+        -0.49653933797514277
+      ],
+      [
+        0.014699971148141332,
+        0.007157597799661166,
+        0.999866330887276,
+        -0.004146207242295082
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "left": [
+      [
+        -0.08598825043767204,
+        -0.9962584465259022,
+        0.008667670532896105,
+        -0.27514930025437045
+      ],
+      [
+        0.9959898925206511,
+        -0.08617426237815264,
+        -0.02404434445528253,
+        -0.5446919457270945
+      ],
+      [
+        0.02470131136946248,
+        0.006565381129833243,
+        0.9996733171327776,
+        0.00544282189002402
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "T_model_board": [
+    [
+      -0.062367205639546466,
+      0.9980532672354199,
+      8.614766038653188e-05,
+      -0.11766946622821868
+    ],
+    [
+      0.998045855876045,
+      0.06236707477214945,
+      -0.0038493574812185627,
+      -0.10599954303718806
+    ],
+    [
+      -0.003847236588464198,
+      -0.00015409435416921698,
+      -0.9999925874853088,
+      0.0016622011601133968
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_board_model": [
+    [
+      -0.06236720563954643,
+      0.9980458558760448,
+      -0.003847236588464062,
+      0.09846008373638959
+    ],
+    [
+      0.9980532672354187,
+      0.0623670747721494,
+      -0.00015409435416908953,
+      0.12405153278514966
+    ],
+    [
+      8.614766038641317e-05,
+      -0.003849357481218704,
+      -0.9999925874853084,
+      0.001264295654241392
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "selected_for_current_workspace": true,
+  "status": "IMPROVED_CANDIDATE_WITH_TRANSLATION_PRIORS_NOT_FULL_METROLOGY",
+  "scene": "../../workcell.usda",
+  "source": "Camera and base selection: supporting_data/calibration/rigid_board_20261118/result.json",
+  "translation_priors_independently_measured": false,
+  "joint_bias_applied": false,
+  "calibration_limits": {
+    "world_anchor": "existing right base and right hand-eye",
+    "nominal_label_dimensions_only": true,
+    "left_leave_one_out_translation_max_mm": 7.67,
+    "mounting_planes_vs_tabletop": "Left base mesh about 3.9 mm above tabletop; existing right mesh about 5.2 mm below. Independent mounting/table registration remains pending."
+  }
+}

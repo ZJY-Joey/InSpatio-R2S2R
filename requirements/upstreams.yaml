@@ -1,0 +1,17 @@
+# Upstream projects installed from a pinned commit (AGENTS.md rule 14). Our changes that are not
+# merged upstream yet are carried as patches: requirements/patches/<name>-<NNNN>-<topic>.patch.
+#
+# `python tools/upstreams.py prepare <name>` checks out `commit` from `repo`, applies the patches in
+# file-name order and checks that the result has the Git tree id `tree`; `install` then installs
+# the source with `pip install --editable`. Changing a patch: requirements/patches/README.md.
+#
+# Fields: name, repo, branch (the upstream branch that contains `commit`), commit and tree (full
+# 40-digit ids), notes. Write every value as a double-quoted string.
+
+upstreams:
+  - name: "starvla"
+    repo: "https://github.com/starVLA/starVLA"
+    branch: "starVLA_dev"
+    commit: "eb4511803ed87c3f85b3791160d3005e6c0d9c2b"
+    tree: "1ec14d570fb74dec57f7535d1ea46ce6d3c35256"
+    notes: "Pinned on 2026-12-11, when this commit was the tip of starVLA_dev. The tree is the commit with starvla-0001 and starvla-0003 applied (the optional patch in patches/optional/ is not included). StarVLA declares no package dependencies; it lists its runtime packages in its requirements.txt."

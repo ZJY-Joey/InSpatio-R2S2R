@@ -1,0 +1,309 @@
+{
+  "date": "2026-11-19",
+  "baseline_commit": "42d562e",
+  "can_adapter_serials": {
+    "right": "<CAN_ADAPTER_SERIAL>",
+    "left": "<CAN_ADAPTER_SERIAL>"
+  },
+  "mode": "CAN MOVE J position/velocity mode, speed 100%, 100 Hz streamed positions",
+  "physics_dt_s": 0.004,
+  "model": "Force-based implicit PD, velocity target zero, per-joint equivalent closed-loop damping",
+  "feedback_reference": "SDK joint positions; joint4/joint6 zeroed samples supplemented by high-speed motor position (0.001 rad), validated away from zero",
+  "ordinary_feedback_limit": "joint4/joint6 ordinary feedback is zeroed near zero while high-speed position reports motion up to about 0.4 degree; both supplemented-reference and ordinary-SDK validation RMS are recorded.",
+  "joint_order": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6"
+  ],
+  "usd_units": {
+    "angular_stiffness": "N*m/degree",
+    "angular_damping": "N*m*s/degree",
+    "angular_target": "degree",
+    "max_force": "N*m"
+  },
+  "runtime_units": {
+    "angular_stiffness": "N*m/radian",
+    "angular_damping": "N*m*s/radian",
+    "angular_target": "radian"
+  },
+  "sides": {
+    "right": {
+      "stiffness_usd": [
+        200.0,
+        170.0,
+        120.0,
+        80.0,
+        50.0,
+        20.0
+      ],
+      "damping_usd": [
+        8.013641715997084,
+        6.576236883256057,
+        4.969390885893973,
+        2.838230360700391,
+        2.106662729247232,
+        0.7870892792512951
+      ],
+      "previous_damping_usd": [
+        100.0,
+        60.0,
+        70.0,
+        24.0,
+        20.0,
+        10.0
+      ],
+      "max_force_Nm": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "effective_lag_s": [
+        0.04006820857998542,
+        0.03868374637209446,
+        0.04141159071578311,
+        0.03547787950875489,
+        0.04213325458494464,
+        0.039354463962564756
+      ],
+      "fit_rms_deg": [
+        0.0445512421239806,
+        0.04762785779633567,
+        0.04431320528162209,
+        0.04600514085479141,
+        0.054431421159083226,
+        0.04291392162142424
+      ]
+    },
+    "left": {
+      "stiffness_usd": [
+        200.0,
+        170.0,
+        120.0,
+        80.0,
+        50.0,
+        20.0
+      ],
+      "damping_usd": [
+        8.94392054937639,
+        7.091809290084357,
+        5.180896748189006,
+        2.998294938634949,
+        2.2683014716199006,
+        0.8183498769942122
+      ],
+      "previous_damping_usd": [
+        100.0,
+        60.0,
+        70.0,
+        24.0,
+        20.0,
+        10.0
+      ],
+      "max_force_Nm": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "effective_lag_s": [
+        0.04471960274688195,
+        0.041716525235790336,
+        0.04317413956824171,
+        0.03747868673293686,
+        0.045366029432398015,
+        0.040917493849710614
+      ],
+      "fit_rms_deg": [
+        0.04329267382495929,
+        0.04858697112360461,
+        0.04555345020368847,
+        0.04510683285254656,
+        0.05455830892692576,
+        0.04739899297422547
+      ]
+    }
+  },
+  "validation": {
+    "left_validate_A": {
+      "sdk_baseline_overall_rms_deg": 0.478544104717605,
+      "sdk_identified_overall_rms_deg": 0.06915098797880084,
+      "baseline_overall_rms_deg": 0.4774457268134064,
+      "identified_overall_rms_deg": 0.05572753973719949,
+      "improvement_percent": 88.32798439539104,
+      "baseline_per_joint_rms_deg": [
+        0.28281711986619895,
+        0.2819109588736467,
+        0.5282801391287262,
+        0.4226583505529328,
+        0.4951554306973635,
+        0.7108926311706559
+      ],
+      "identified_per_joint_rms_deg": [
+        0.04181661475350688,
+        0.0455461695088872,
+        0.0794402296518942,
+        0.04647116317819766,
+        0.056842413541316784,
+        0.055757422941783465
+      ],
+      "identified_max_per_joint_deg": [
+        0.11161780452728276,
+        0.11513079833984463,
+        0.1627759246826166,
+        0.18118000998743095,
+        0.19263252258300767,
+        0.20322001948602714
+      ]
+    },
+    "left_validate_B": {
+      "sdk_baseline_overall_rms_deg": 0.6102504040681922,
+      "sdk_identified_overall_rms_deg": 0.07150245776583979,
+      "baseline_overall_rms_deg": 0.6091523858465102,
+      "identified_overall_rms_deg": 0.05682106964014019,
+      "improvement_percent": 90.67210915357762,
+      "baseline_per_joint_rms_deg": [
+        0.3957837086966123,
+        0.39189816974930586,
+        0.6514796231827825,
+        0.5438829774141379,
+        0.637558856478802,
+        0.8885128966732359
+      ],
+      "identified_per_joint_rms_deg": [
+        0.03867755828831692,
+        0.04876375083544351,
+        0.06584330085739126,
+        0.04820313266537444,
+        0.0686074932799133,
+        0.06428122913343043
+      ],
+      "identified_max_per_joint_deg": [
+        0.12064865805203911,
+        0.12199340389472013,
+        0.1861350853862973,
+        0.1924475133419037,
+        0.25878536987304557,
+        0.23341140151023865
+      ]
+    },
+    "right_validate_A": {
+      "sdk_baseline_overall_rms_deg": 0.48314057142151917,
+      "sdk_identified_overall_rms_deg": 0.0700867030321236,
+      "baseline_overall_rms_deg": 0.48165593724754063,
+      "identified_overall_rms_deg": 0.055907731631253704,
+      "improvement_percent": 88.39259992293613,
+      "baseline_per_joint_rms_deg": [
+        0.2849514885421486,
+        0.28602592849760144,
+        0.5345534640267625,
+        0.4287108802254635,
+        0.503499979430828,
+        0.7112621279851697
+      ],
+      "identified_per_joint_rms_deg": [
+        0.041802495949714476,
+        0.04608592953665848,
+        0.07715679968981144,
+        0.04634122649203165,
+        0.06620153361895856,
+        0.048983273710200545
+      ],
+      "identified_max_per_joint_deg": [
+        0.10244314098358154,
+        0.11358660888671857,
+        0.15716770935058477,
+        0.16135934780941108,
+        0.20585899518144402,
+        0.1878288667704635
+      ]
+    },
+    "right_validate_B": {
+      "sdk_baseline_overall_rms_deg": 0.6085769999727191,
+      "sdk_identified_overall_rms_deg": 0.07119639130650506,
+      "baseline_overall_rms_deg": 0.6072041610892261,
+      "identified_overall_rms_deg": 0.05593936819948887,
+      "improvement_percent": 90.78738721105884,
+      "baseline_per_joint_rms_deg": [
+        0.3943325407111468,
+        0.3879851600201718,
+        0.6512707597935474,
+        0.5429520310834871,
+        0.6332033630567381,
+        0.8867094861332706
+      ],
+      "identified_per_joint_rms_deg": [
+        0.03808942651906484,
+        0.05054629369614784,
+        0.07397994056197633,
+        0.048748367968399826,
+        0.06237843980189562,
+        0.05503671984343364
+      ],
+      "identified_max_per_joint_deg": [
+        0.10726019716262819,
+        0.11272373962402327,
+        0.17327448205599438,
+        0.1774954071044923,
+        0.21657126059923826,
+        0.1932654364626809
+      ]
+    }
+  },
+  "identified_parameters": [
+    "equivalent joint drive damping, with inherited stiffness held fixed"
+  ],
+  "unidentified_parameters": [
+    "physical mass/inertia",
+    "motor torque limits",
+    "joint Coulomb/viscous friction",
+    "backlash",
+    "speed/acceleration/jerk saturation",
+    "gripper/contact dynamics"
+  ],
+  "applicable_range": {
+    "references_deg": [
+      [
+        0,
+        12,
+        -18,
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        22,
+        -25,
+        0,
+        32,
+        0
+      ]
+    ],
+    "single_joint_amplitudes_deg": [
+      2.5,
+      3,
+      3,
+      4,
+      3.5,
+      4
+    ],
+    "max_tested_target_speed_deg_s": 9.3,
+    "payload": "existing bracket, D435 and gripper; no held object"
+  },
+  "implementation": "All gains are authored in workcell.usda. Send position targets using the regular articulation API; no extra command filter or delay buffer. Use a 0.004 s physics timestep in task code.",
+  "limitations": [
+    "This is a closed-loop response fit for the tested mode and range, not a unique motor or rigid-body parameter identification.",
+    "Equivalent damping absorbs command processing and unseparated actuator/feedback dynamics; it is not measured mechanical friction.",
+    "Changing command mode, publish frequency, speed percentage, payload or operating speed requires validation.",
+    "No contact or gripper-force identification is included."
+  ],
+  "evidence": "supporting_data/calibration/actuator_response_20261119/"
+}

@@ -1,0 +1,32 @@
+# Example site configuration for AgileX Piper dual-arm station.
+# Copy to `config.yaml` (git-ignored) and fill in your local rig's serials,
+# calibration JSON path, and ROS 2 namespace. Never commit private IPs or serials.
+
+bridge:
+  host: "127.0.0.1"
+  port: 18765
+  # Namespace of the PiPER station's ROS 2 safety node (four_arm.yaml `namespace`). The bridge
+  # refuses motion unless that node alone reads the command topics there.
+  ros_namespace: "/inspatio/piper"
+  max_command_gripper_m: 0.089     # Hard bridge-side command clamp (meters)
+
+cameras:
+  width: 640
+  height: 480
+  fps: 30
+  anti_flicker_exposure_us_100: 200  # 20 ms for 50 Hz mains lighting; null to keep auto-exposure
+  gain: 64
+  # Required only when launching code_policy_bridge.py with --direct-realsense
+  serials:
+    front: "<FRONT_D435_SERIAL>"
+    left_wrist: "<LEFT_WRIST_D435_SERIAL>"
+    right_wrist: "<RIGHT_WRIST_D435_SERIAL>"
+
+transport:
+  # Optional path to calibrated camera_rig.json (T_world_optical, T_link6_optical, robot_bases)
+  camera_rig_path: ""
+  command_max_opening_m: 0.088     # Client-side outbound gripper target clamp (m)
+  encoder_max_opening_m: 0.105     # Inbound full-open encoder ceiling (100 mm jaws read ~99.7 mm)
+  max_joint_vel_rad_s: 0.28        # Stay safely below station firmware cap (e.g. 0.30 rad/s)
+  resume_ramp_threshold_rad: 0.012 # Auto-ramp via /execute_trajectory if step exceeds this delta
+  auto_home_on_standby: false      # Safety default: require explicit operator home if arm is in STANDBY

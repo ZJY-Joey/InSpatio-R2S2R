@@ -1,0 +1,31 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = "Reference workcell with both arms mounted in the calibrated scene frame."
+    metersPerUnit = 1
+    subLayers = [
+        @scene.usdc@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    def Xform "Robot" (
+        prepend references = @../../robots/piper_dual/robot.usdc@
+    )
+    {
+        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    over "Table" (
+        prepend apiSchemas = ["PhysicsFilteredPairsAPI"]
+    )
+    {
+        prepend rel physics:filteredPairs = [
+            </World/Robot/LeftRobot/base_link>,
+            </World/Robot/RightRobot/base_link>,
+        ]
+    }
+}

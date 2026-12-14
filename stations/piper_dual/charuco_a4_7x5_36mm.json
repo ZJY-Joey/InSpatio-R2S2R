@@ -1,0 +1,11 @@
+{
+  "spec": "r2s2r.charuco_board/v0",
+  "type": "charuco",
+  "squares_x": 7,
+  "squares_y": 5,
+  "square_length_m": 0.036,
+  "marker_length_m": 0.026,
+  "dictionary": "DICT_4X4_50",
+  "thickness_m": 0.0,
+  "notes": "A4 print, laid flat on the table. Corner coordinates follow OpenCV's CharucoBoard (z = 0 on the board)."
+}

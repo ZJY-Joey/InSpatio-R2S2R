@@ -1,0 +1,116 @@
+# InSpatio Sim2Real Policy Station — Standardized Task Input Contract
+# Fill in your robot model, assets, camera calibration, task objective, acceptance thresholds,
+# and hardware transport, then run `r2s2r code-policy validate <this_dir>`.
+
+project:
+  name: "my_sim2real_task"
+  description: "Describe your robotic manipulation goal clearly in 1-3 sentences."
+  paradigm_preference: "classical_rgbd"  # classical_rgbd | rl_mujoco | imitation_vla
+
+robot:
+  name: "my_robot"
+  model_path: "assets/robot_scene.xml"   # URDF or MJCF relative to this task directory
+  arm_count: 1
+  sides: ["right"]                       # ["left", "right"] for dual-arm robots
+  dof_per_arm: 6
+  startup_q_deg: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]    # Optional power-on pose if distinct from park_rest_q_deg (e.g. 0-deg mechanical fold vs 3-deg padded park)
+  park_rest_q_deg: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  # Post-task parked rest pose (must match physical park 1:1!)
+  max_joint_vel_rad_s: 0.28              # Stay slightly below firmware velocity cap
+  max_reach_radius_m: 0.62
+  gripper:
+    min_opening_m: 0.0
+    max_opening_m: 0.089                 # Command request ceiling (total jaw opening in meters)
+    encoder_max_opening_m: 0.105         # Physical sensor feedback ceiling (e.g. 100mm jaw + tolerance; NEVER reject valid open-jaw encoders using command ceiling!)
+    jaw_tip_offset_from_flange_m: 0.140
+    jaw_z_delta_m: 0.0                   # Runtime calibration delta for real padded fingers
+  base_poses_world_m:
+    right: [0.0, -0.50, 0.0]
+
+assets:
+  mesh_dir: "assets/meshes"              # Directory of visual/collision STLs audited by `audit-assets`
+  hollow_mesh_patterns: ["bin", "basket", "tray", "bowl"]
+  min_outward_normal_frac: 0.75
+  containers:
+    - name: "target_bin"
+      outer_length_m: 0.255
+      outer_width_m: 0.175
+      height_m: 0.095
+      wall_thickness_m: 0.004
+      floor_thickness_m: 0.005
+  items:
+    ultra_flat_or_glossy: []
+    extra_tall: []
+    standard: ["item_a", "item_b"]
+
+sensors:
+  cameras:
+    - role: "front"
+      resolution: [640, 480]
+      sensor_model: "RealSense_D435"
+    - role: "right_wrist"
+      resolution: [640, 480]
+      sensor_model: "RealSense_D435"
+  calibration_file: "assets/camera_calibration.json"
+
+task:
+  workspace_roi:
+    x_m: [-0.45, 0.45]
+    y_m: [-0.35, 0.45]
+    table_nominal_z_m: 0.0
+  forbidden_behaviors:
+    - "Container tips over or shifts beyond safety bound"
+    - "Robot grasps container or bare table after all objects are cleared"
+    - "Policy reads privileged simulation ground truth"
+
+policy_io:
+  observation_interface: "rgbd_joints"   # rgbd_joints | pointcloud_joints | state_vector
+  action_interface: "joint_target"       # joint_target | joint_trajectory_stream | ee_pose_delta
+  control_hz: 50.0
+  hold_action: "measured_joints"
+
+evaluation:
+  backend: "backend_template.py:CustomTaskBackend"
+  max_episode_steps: 3500  # ~70s at 50Hz; allocate >=1.5x margin under max_joint_vel_rad_s
+  # Optional staged milestones (`r2s2r code-policy eval --stage stage1` -> `export-trial --stage stage1`)
+  # so you can qualify a safe Stage-1 hardware trial WITHOUT editing acceptance_criteria or rebinding!
+  stages:
+    stage1:
+      description: "Fast Stage-1 baseline hardware validation (core nominal regime, 100% safety)"
+      regimes: ["nominal"]
+      min_episode_pass_rate: 0.85
+      min_regime_pass_rate: 0.80
+      min_subgoal_rate: 0.85
+      required_safety_rate: 1.00
+  # IMPORTANT: dev_regimes and sealed_regimes MUST have strictly disjoint (regime, seed) pairs!
+  dev_regimes:
+    nominal: [100, 101, 102, 103]
+    sim2real_perturbed: [200, 201, 202, 203]
+  sealed_regimes:
+    nominal: [9001, 9002, 9003, 9004]
+    sim2real_perturbed: [9101, 9102, 9103, 9104]
+
+acceptance_criteria:
+  min_episode_pass_rate: 0.95
+  min_regime_pass_rate: 0.90
+  min_subgoal_rate: 0.95
+  required_safety_rate: 1.00
+  max_step_latency_ms: 25.0
+  regime_min_pass_rates: {}
+  metric_bounds: {}
+
+hardware:
+  # Optional! Choose how real hardware is handled:
+  #   - "sim_only"                : No hardware info supplied -> full MuJoCo sim iteration & freeze only (no real-robot execution).
+  #   - "protocol_doc_readonly"   : User provides read-only protocol_doc / bridge docs up front to minimize Sim2Real gap.
+  #   - "agent_readonly_discovery": User permits agent to probe hardware in strict READ-ONLY telemetry mode to author protocol_doc.
+  mode: "sim_only"
+  protocol_doc: ""                       # optional, e.g. "docs/hardware_protocol.md"
+  allow_agent_readonly_probe: false      # set true ONLY when mode == "agent_readonly_discovery"
+  read_only_repos: []
+  transport: "hardware_bridge_template.py:TemplateHardwareTransport"
+  station_command_hz: 100.0
+  firmware_vel_limit_rad_s: 0.30
+  actuator_response_file: ""             # optional JSON for actuator lag/damping parity
+  read_only_until_frozen: true           # Zero physical robot motion until `r2s2r code-policy freeze` succeeds & human approves!
+  require_check_only_before_execute: true
+  auto_execute_on_real_hardware: false   # MUST remain false

@@ -1,0 +1,53 @@
+# Git hooks that run the same checks as CI on your machine (Python 3.12+).
+# Set up once:  python -m pip install -e ".[dev]" -c requirements/dev.txt && pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+        exclude: '^(?:tests/fixtures/|docs/InSpatio-R2S2R\.pdf\Z|stations/piper_dual/assets/robots/piper_dual/robot\.usdc\Z|stations/piper_dual/assets/textures/.*\.png\Z)'
+      - id: check-added-large-files
+        name: check pinned PiPER robot size
+        files: '^stations/piper_dual/assets/robots/piper_dual/robot\.usdc\Z'
+        args: ["--maxkb=27648", "--enforce-all"]
+      - id: check-added-large-files
+        name: check pinned workcell textures
+        files: '^stations/piper_dual/assets/textures/.*\.png\Z'
+        args: ["--maxkb=9216", "--enforce-all"]
+      - id: check-added-large-files
+        name: check technical report size
+        files: '^docs/InSpatio-R2S2R\.pdf\Z'
+        args: ["--maxkb=25600", "--enforce-all"]
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: detect-private-key
+      # repo-checks verifies these four original files byte for byte.
+      - id: end-of-file-fixer
+        exclude: &verbatim |
+          (?x)^(
+            src/r2s2r/deploy/robots/models/zoo/agilex_piper/assets/piper_description/urdf/(piper_description|piper_visual)\.urdf
+            |src/r2s2r/deploy/robots/models/zoo/ur5e/assets/ur5e_description/urdf/ur5e\.urdf
+            |tests/fixtures/agilex_dataset/meta/info\.json
+          )$
+      - id: mixed-line-ending
+        exclude: *verbatim
+        args: ["--fix=lf"]
+      - id: trailing-whitespace
+        files: '^(?!.*\.md$)'
+        exclude: *verbatim
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: ["--fix"]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: repo-checks
+        name: repository conventions (layout, hygiene, links)
+        entry: python tools/repo_checks.py precommit
+        language: system
+        pass_filenames: false
+        always_run: true

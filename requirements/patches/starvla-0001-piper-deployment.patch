@@ -1,0 +1,149 @@
+StarVLA library changes for dual-arm Piper training
+
+Base: starVLA/starVLA, branch starVLA_dev, commit eb4511803ed8.
+The dual-PiPER data configuration, server and training entry points are supplied by
+r2s2r.policies.starvla, r2s2r.serve.starvla and r2s2r.train.starvla.
+Upstream status: not proposed yet.
+
+- dataloader: optional training-time state dropout (state_dropout_prob)
+- ACT: expose action_horizon for policy servers
+- CosmoPredict2PI: populate the layerwise DiT config before building the action head
+
+diff --git a/starVLA/dataloader/lerobot_datasets.py b/starVLA/dataloader/lerobot_datasets.py
+index 9257717..876d377 100644
+--- a/starVLA/dataloader/lerobot_datasets.py
++++ b/starVLA/dataloader/lerobot_datasets.py
+@@ -15,6 +15,7 @@ from starVLA.dataloader.gr00t_lerobot.registry import (
+     DATASET_NAMED_MIXTURES,
+     EmbodimentTag,
+ )
++from starVLA.dataloader.gr00t_lerobot.transform.state_action import StateActionDropout
+
+ logger = logging.getLogger(__name__)
+
+@@ -27,6 +28,7 @@ def make_LeRobotSingleDataset(
+     robot_type: str,
+     delete_pause_frame: bool = False,
+     data_cfg: dict | None = None,
++    mode: str = "train",
+ ) -> LeRobotSingleDataset:
+     """
+     Make a LeRobotSingleDataset object.
+@@ -41,6 +43,14 @@ def make_LeRobotSingleDataset(
+     data_config = ROBOT_TYPE_CONFIG_MAP[robot_type]
+     modality_config = data_config.modality_config()
+     transforms = data_config.transform()
++    state_dropout_prob = float(data_cfg.get("state_dropout_prob", 0.0)) if data_cfg else 0.0
++    if not 0.0 <= state_dropout_prob <= 1.0:
++        raise ValueError("state_dropout_prob must be between 0 and 1")
++    if state_dropout_prob and mode == "train":
++        transforms.transforms.append(
++            StateActionDropout(apply_to=modality_config["state"].modality_keys,
++                               dropout_prob=state_dropout_prob)
++        )
+     dataset_path = data_root_dir / data_name
+     embodiment_tag = getattr(data_config, "embodiment_tag", None)
+     if embodiment_tag is None:
+@@ -102,7 +112,11 @@ def get_vla_dataset(
+
+     dataset_mixture = []
+     for d_name, d_weight, robot_type in filtered_mixture_spec:
+-        dataset_mixture.append((make_LeRobotSingleDataset(Path(data_root_dir), d_name, robot_type, delete_pause_frame=delete_pause_frame, data_cfg=data_cfg), d_weight))
++        dataset = make_LeRobotSingleDataset(
++            Path(data_root_dir), d_name, robot_type,
++            delete_pause_frame=delete_pause_frame, data_cfg=data_cfg, mode=mode,
++        )
++        dataset_mixture.append((dataset, d_weight))
+
+     return LeRobotMixtureDataset(
+         dataset_mixture,
+diff --git a/starVLA/model/framework/VM4A/ACT.py b/starVLA/model/framework/VM4A/ACT.py
+index 0c6b9f1..89a84fe 100644
+--- a/starVLA/model/framework/VM4A/ACT.py
++++ b/starVLA/model/framework/VM4A/ACT.py
+@@ -1,4 +1,4 @@
+-from dataclasses import dataclass
++from dataclasses import dataclass, field
+ from typing import List
+
+ import numpy as np
+@@ -31,9 +31,9 @@ class ACTDefaultConfig:
+     action_dim: int = 8  # 8D joints: 7 delta joints + 1 gripper abs
+     state_dim: int = 8
+     n_obs_steps: int = 1
+-    image_keys: tuple[str, ...] = ("cam0_rgb", "cam1_rgb")
++    image_keys: list[str] = field(default_factory=lambda: ["cam0_rgb", "cam1_rgb"])
+     # Align with train_realman_pi.yaml obs_image_size / QwenPI; deployment must resize to this too.
+-    image_size: tuple[int, int] = (224, 224)
++    image_size: list[int] = field(default_factory=lambda: [224, 224])
+     pretrained_backbone_weights: str | None = "ResNet18_Weights.IMAGENET1K_V1"
+
+
+@@ -44,12 +44,12 @@ def _image_feature_name(image_key: str) -> str:
+
+
+ def _get_image_size(config) -> tuple[int, int]:
+-    image_size = tuple(config.get("image_size", ACTDefaultConfig.image_size))
++    image_size = config.image_size
+     return int(image_size[0]), int(image_size[1])
+
+
+ def _build_input_features(config) -> dict[str, PolicyFeature]:
+-    image_keys = config.get("image_keys", ACTDefaultConfig.image_keys)
++    image_keys = config.image_keys
+     image_height, image_width = _get_image_size(config)
+     features = {
+         _image_feature_name(image_key): PolicyFeature(
+@@ -81,6 +81,7 @@ class ACT(baseframework):
+         super().__init__()
+         self.config = merge_framework_config(ACTDefaultConfig, config)
+         framework_config = self.config.framework
++        self.action_horizon = int(framework_config.chunk_size)
+         act_config = ACTConfig(
+             n_obs_steps=int(framework_config.n_obs_steps),
+             chunk_size=int(framework_config.chunk_size),
+@@ -117,9 +118,7 @@ class ACT(baseframework):
+         self, examples: List[dict], require_action: bool = True
+     ) -> dict:
+         framework_config = self.config.framework
+-        image_keys = list(
+-            framework_config.get("image_keys", ACTDefaultConfig.image_keys)
+-        )
++        image_keys = framework_config.image_keys
+         chunk_size = int(framework_config.chunk_size)
+         action_dim = int(framework_config.action_dim)
+         state_dim = int(framework_config.state_dim)
+diff --git a/starVLA/model/framework/WM4A/CosmoPredict2PI.py b/starVLA/model/framework/WM4A/CosmoPredict2PI.py
+index fca9ae5..02ea385 100644
+--- a/starVLA/model/framework/WM4A/CosmoPredict2PI.py
++++ b/starVLA/model/framework/WM4A/CosmoPredict2PI.py
+@@ -39,7 +39,7 @@ logger = initialize_overwatch(__name__)
+ IGNORE_INDEX = -100
+
+ from starVLA.model.framework.base_framework import baseframework
+-from starVLA.model.framework.share_tools import merge_framework_config
++from starVLA.model.framework.share_tools import merge_framework_config, populate_layerwise_dit_cfg
+ from starVLA.model.modules.action_model.LayerwiseFM_ActionHeader import LayerwiseFlowmatchingActionHead, get_action_model
+ from starVLA.model.modules.world_model import get_world_model
+ from starVLA.model.tools import FRAMEWORK_REGISTRY
+@@ -60,7 +60,7 @@ class CosmoPredict2PIDefaultConfig:
+         }
+     )
+
+-    # LayerwiseFM reads qwenvl.vl_hidden_dim and qwenvl.num_vl_layers
++    # Legacy backbone metadata kept for config compatibility.
+     qwenvl: dict = field(
+         default_factory=lambda: {
+             "base_vlm": "./playground/Pretrained_models/nvidia/Cosmos-Predict2-2B-Video2World",
+@@ -118,6 +118,11 @@ class CosmoPredict2_PI(baseframework):
+         self.config.framework.qwenvl.vl_hidden_dim = wm_hidden
+         self.config.framework.qwenvl.num_vl_layers = num_blocks
+
++        populate_layerwise_dit_cfg(
++            self.config,
++            dit_hidden_dim=wm_hidden,
++            num_dit_layers=num_blocks,
++        )
+         self.action_model: LayerwiseFlowmatchingActionHead = get_action_model(config=self.config)
+
+         # `action_horizon` is the single source of truth for chunk length.

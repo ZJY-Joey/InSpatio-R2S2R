@@ -1,0 +1,18 @@
+# Original experiment files installed locally by fetch_assets.py.
+assets/*.xml*
+assets/meshes/
+assets/legacy/
+assets/photo-pipeline-v2-selected-mjcf.zip
+assets/photo-pipeline-v2-selected-mjcf.zip.partial
+# The product catalog and development cases are distributed with the dataset.
+assets/items_catalog.json
+assets/items_catalog.json.partial
+assets/cases_220_dev.json
+assets/cases_220_dev.json.partial
+assets/.fetch-*/
+# The sealed case list stays with the evaluation owner.
+evaluation_only/
+# Run outputs.
+runs/
+trials/
+deliverables/

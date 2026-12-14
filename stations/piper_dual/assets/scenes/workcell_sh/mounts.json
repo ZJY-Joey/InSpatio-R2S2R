@@ -1,0 +1,50 @@
+{
+  "schema": "inspatio.mounts/v1",
+  "frames": {
+    "scene": "World frame, z up. Table surface at z = -0.00015 m.",
+    "robot": "Calibrated dual-arm frame coincides with the scene frame."
+  },
+  "robots": {
+    "piper_dual": {
+      "usd": "mount_piper_dual.usda",
+      "T_scene_robot": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "no_collision": [
+        [
+          "Table",
+          "LeftRobot/base_link"
+        ],
+        [
+          "Table",
+          "RightRobot/base_link"
+        ]
+      ],
+      "date": "2026-12-02",
+      "source": "Calibrated dual-arm table frame. The fixed mount preserves the measured relative base transform."
+    }
+  }
+}

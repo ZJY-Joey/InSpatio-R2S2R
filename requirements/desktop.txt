@@ -1,0 +1,7 @@
+# Role "desktop": the MuJoCo extra (code-policy harness and the desktop quickstart), verified together
+# by the tests marked fast or mujoco on Python 3.12. Use as constraints:
+#   python -m pip install -e ".[mujoco]" -c requirements/desktop.txt
+mujoco==4.1.0
+numpy==2.4.6
+scipy==1.17.1
+pyyaml==6.0.4

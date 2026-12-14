@@ -1,0 +1,104 @@
+# StarVLA π0.5 on dual-PiPER data (recipe piper_dual_qpos_20hz_h30: 20 Hz, 30-step chunks).
+#
+#   r2s2r train starvla train --dataset <DATASET_DIR> --view-root <VIEW_ROOT> \
+#       --config-yaml src/r2s2r/train/starvla/configs/pi05_piper_dual_qpos_20hz_h30.yaml \
+#       --num-processes <GPUS> \
+#       -- --run_id <RUN_NAME> --run_root_dir <RUNS_DIR> \
+#          --framework.tokenizer.model_path <PALIGEMMA_TOKENIZER> \
+#          --trainer.pretrained_checkpoint <PI05_BASE_WEIGHTS> \
+#          --trainer.max_train_steps <STEPS> --trainer.save_interval <STEPS_PER_SAVE>
+#
+# Nothing here depends on the task: any dataset of this recipe trains with it. The values in
+# angle brackets differ per machine and per run; give them after `--` as above, or in a copy of
+# this file outside the repository. `train` itself sets the data folder (data_root_dir), the data
+# mix and the chunk length.
+#
+# One epoch is frames / (processes x per_device_batch_size) steps, with the frame count of the
+# dataset's meta/info.json. Example: 880,000 frames on 40 GPUs with 10 examples each is 2,200
+# steps per epoch.
+run_id: <RUN_NAME>
+run_root_dir: <RUNS_DIR>
+seed: 42
+wandb_entity: ''
+wandb_project: r2s2r_starvla_pi05   # set WANDB_MODE=disabled to train without an account
+is_debug: false
+
+framework:
+  name: PI05
+  precision: bfloat16
+  action_dim: 32            # width inside the model; the 14 action values are padded to it
+  max_state_dim: 32
+  action_horizon: 30        # `train` sets this to the chunk length of the recipe
+  discrete_state_input: true
+  max_token_len: 200
+  num_inference_steps: 10
+  image_resolution: [224, 224]   # the model's own input size; it resizes with padding
+  image_keys: [base_0_rgb, left_wrist_0_rgb, right_wrist_0_rgb]
+  tokenizer:
+    model_path: <PALIGEMMA_TOKENIZER>   # paligemma_tokenizer.model; export copies it into the package
+    pad_state_value: -2.0
+  paligemma:
+    model_name_or_path: ''
+
+datasets:
+  vla_data:
+    dataset_py: lerobot_datasets
+    lerobot_version: v2.0   # StarVLA's v2.0 reader also reads LeRobot v2.1
+    action_type: abs_qpos
+    action_mode: abs
+    state_action_dtype: float32
+
+    # The next two decide what the policy must be given when it is served. Export writes them
+    # into the package's card, and the server checks every request against them.
+    #
+    # (width, height) of the images the data loader hands to the model. Keep the size of the
+    # recorded frames, which is the size the station sends: the model then resizes with padding
+    # in training exactly as it does when served. Without this line StarVLA squashes every image
+    # to 224 x 224, and the trained policy sees differently shaped pictures on the robot.
+    image_size: [640, 480]
+    # Give the model the robot state. Without this line StarVLA trains without it.
+    include_state: true
+    # Probability of blanking the state of a training example, so that the policy does not
+    # learn to copy it. 0 turns this off.
+    state_dropout_prob: 0.4
+
+    per_device_batch_size: 10
+    num_workers: 2
+    prefetch_factor: 2
+    # StarVLA draws the frames of an epoch at random from a seed that includes the epoch number,
+    # and that number never reaches data-loader workers that stay alive: with `true` every epoch
+    # draws the same frames again (about 63% of the dataset) and the rest is never used. `false`
+    # restarts the workers at each epoch, which costs some seconds per epoch; prefer `true` only
+    # when an epoch is a handful of steps.
+    persistent_workers: false
+    pin_memory: true
+    video_backend: torchvision_av
+    delete_pause_frame: false
+    drop_incomplete_action_chunks: false
+
+trainer:
+  pretrained_checkpoint: <PI05_BASE_WEIGHTS>   # π0.5 base weights converted for StarVLA (safetensors)
+  is_resume: false          # resuming restores the model weights and the schedule, not the optimizer
+  freeze_modules: ''
+  max_train_steps: 10000    # set per run: epochs x steps per epoch
+  num_warmup_steps: 35
+  save_interval: 1000       # set per run, for example the steps of one epoch
+  eval_interval: 100000000
+  learning_rate:
+    base: 2.5e-5
+    action_head: 2.5e-5
+  lr_scheduler_type: cosine
+  scheduler_specific_kwargs: {}
+  loss_scale:
+    vla: 1.0
+  max_grad_norm: 1.0
+  weight_decay: 1.0e-10
+  logging_frequency: 20
+  gradient_clipping: 1.0
+  gradient_accumulation_steps: 1
+  optimizer:
+    name: AdamW
+    betas: [0.9, 0.95]
+    eps: 1.0e-8
+    weight_decay: 1.0e-10
+  save_format: safetensors

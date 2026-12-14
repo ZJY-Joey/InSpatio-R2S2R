@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use InSpatio-R2S2R in your research, please cite the technical report."
+type: software
+title: InSpatio-R2S2R
+version: V1.0
+authors:
+  - name: InSpatio Team
+repository-code: "https://github.com/inspatio/InSpatio-R2S2R"
+preferred-citation:
+  type: report
+  title: "InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation"
+  authors:
+    - name: InSpatio Team
+  year: 2026
+  filename: "docs/InSpatio-R2S2R.pdf"
+  url: "https://github.com/inspatio/InSpatio-R2S2R/blob/main/docs/InSpatio-R2S2R.pdf"

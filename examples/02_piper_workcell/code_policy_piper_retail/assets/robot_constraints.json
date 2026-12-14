@@ -1,0 +1,822 @@
+{
+  "right": {
+    "gripper": {
+      "master_joint": "gripper_joint1",
+      "follower_joint": "gripper_joint2",
+      "total_opening_range_m": [
+        0,
+        0.1
+      ],
+      "master_target": "opening_m / 2",
+      "constraint": "q2 + q1 = 0",
+      "independent_follower_drive": false
+    },
+    "self_collision_enabled": true,
+    "excluded_pairs": [
+      {
+        "links": [
+          "base_link",
+          "link1"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "base_link",
+          "link2"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "base_link",
+          "link3"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "camera_link",
+          "camera_stand_link"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "camera_link",
+          "flange_link"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "camera_link",
+          "gripper_base"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "camera_link",
+          "link6"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "camera_stand_link",
+          "flange_link"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "camera_stand_link",
+          "gripper_base"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "camera_stand_link",
+          "link6"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "gripper_base"
+        ],
+        "reasons": [
+          "split flange inherits link6 exclusion",
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "gripper_link1"
+        ],
+        "reasons": [
+          "split flange inherits link6 exclusion"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "gripper_link2"
+        ],
+        "reasons": [
+          "split flange inherits link6 exclusion"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "link3"
+        ],
+        "reasons": [
+          "split flange inherits link6 exclusion"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "link4"
+        ],
+        "reasons": [
+          "split flange inherits link6 exclusion"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "link5"
+        ],
+        "reasons": [
+          "split flange inherits link6 exclusion"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "link6"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "gripper_base",
+          "gripper_link1"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "gripper_base",
+          "gripper_link2"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "gripper_base",
+          "link3"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_base",
+          "link4"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_base",
+          "link5"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_base",
+          "link6"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent",
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link1",
+          "gripper_link2"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Default"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link1",
+          "link3"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link1",
+          "link4"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link1",
+          "link5"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link1",
+          "link6"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link2",
+          "link3"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link2",
+          "link4"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link2",
+          "link5"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link2",
+          "link6"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link1",
+          "link2"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "link1",
+          "link3"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link1",
+          "link4"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link2",
+          "link3"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "link2",
+          "link4"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link3",
+          "link4"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "link3",
+          "link5"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link3",
+          "link6"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link4",
+          "link5"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "link4",
+          "link6"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link5",
+          "link6"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      }
+    ],
+    "collision_policy_source": "agx_arm_sim f8cd8b1 / Moveit2/piper_gripper_moveit_config/config/piper.srdf",
+    "limitations": [
+      "Official Never exclusions are a planning policy, not exhaustive contact certification.",
+      "Equivalent position-response damping is fitted in actuator_response.json; force limits and inherited inertias have not been independently identified."
+    ]
+  },
+  "left": {
+    "gripper": {
+      "master_joint": "gripper_joint1",
+      "follower_joint": "gripper_joint2",
+      "total_opening_range_m": [
+        0,
+        0.1
+      ],
+      "master_target": "opening_m / 2",
+      "constraint": "q2 + q1 = 0",
+      "independent_follower_drive": false
+    },
+    "self_collision_enabled": true,
+    "excluded_pairs": [
+      {
+        "links": [
+          "base_link",
+          "link1"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "base_link",
+          "link2"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "base_link",
+          "link3"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "camera_link",
+          "camera_stand_link"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "camera_link",
+          "flange_link"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "camera_link",
+          "gripper_base"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "camera_link",
+          "link6"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "camera_stand_link",
+          "flange_link"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "camera_stand_link",
+          "gripper_base"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "camera_stand_link",
+          "link6"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "gripper_base"
+        ],
+        "reasons": [
+          "split flange inherits link6 exclusion",
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "gripper_link1"
+        ],
+        "reasons": [
+          "split flange inherits link6 exclusion"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "gripper_link2"
+        ],
+        "reasons": [
+          "split flange inherits link6 exclusion"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "link3"
+        ],
+        "reasons": [
+          "split flange inherits link6 exclusion"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "link4"
+        ],
+        "reasons": [
+          "split flange inherits link6 exclusion"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "link5"
+        ],
+        "reasons": [
+          "split flange inherits link6 exclusion"
+        ]
+      },
+      {
+        "links": [
+          "flange_link",
+          "link6"
+        ],
+        "reasons": [
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "gripper_base",
+          "gripper_link1"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "gripper_base",
+          "gripper_link2"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "gripper_base",
+          "link3"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_base",
+          "link4"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_base",
+          "link5"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_base",
+          "link6"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent",
+          "same fixed end-effector assembly"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link1",
+          "gripper_link2"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Default"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link1",
+          "link3"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link1",
+          "link4"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link1",
+          "link5"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link1",
+          "link6"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link2",
+          "link3"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link2",
+          "link4"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link2",
+          "link5"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "gripper_link2",
+          "link6"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link1",
+          "link2"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "link1",
+          "link3"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link1",
+          "link4"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link2",
+          "link3"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "link2",
+          "link4"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link3",
+          "link4"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "link3",
+          "link5"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link3",
+          "link6"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link4",
+          "link5"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      },
+      {
+        "links": [
+          "link4",
+          "link6"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Never"
+        ]
+      },
+      {
+        "links": [
+          "link5",
+          "link6"
+        ],
+        "reasons": [
+          "official MoveIt SRDF: Adjacent"
+        ]
+      }
+    ],
+    "collision_policy_source": "agx_arm_sim f8cd8b1 / Moveit2/piper_gripper_moveit_config/config/piper.srdf",
+    "limitations": [
+      "Official Never exclusions are a planning policy, not exhaustive contact certification.",
+      "Equivalent position-response damping is fitted in actuator_response.json; force limits and inherited inertias have not been independently identified."
+    ]
+  }
+}

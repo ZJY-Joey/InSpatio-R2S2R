@@ -1,0 +1,10 @@
+# Role "dev": versions of the CI and developer tools, verified together in CI.
+# Use as constraints:
+#   python -m pip install -e ".[dev]" -c requirements/dev.txt
+ruff==0.17.6
+pytest==9.2.0
+import-linter==2.17
+pyyaml==6.0.4
+pre-commit==4.7.0
+# MuJoCo extra, exercised by the code-policy tests (marker: mujoco)
+mujoco==4.1.0

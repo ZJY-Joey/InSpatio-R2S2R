@@ -1,0 +1,21 @@
+# Template, not a station: the adapter serials below are placeholders.
+# The real configuration lives in four_arm.local.yaml next to this file (git ignores it).
+# It names this file as its base and lists the station's own values, including the USB
+# serial of each arm's CAN adapter (read it with `udevadm info --query=property
+# --path /sys/class/net/canX`, key ID_SERIAL_SHORT):
+#   extends: four_arm.yaml
+#   adapters:
+#     left_leader: "<serial>"
+#     left_follower: "<serial>"
+#     right_leader: "<serial>"
+#     right_follower: "<serial>"
+#   hardware_follow_enabled: true
+#   ...
+# A station with only the two follower arms sets followers_only: true and lists only
+# left_follower and right_follower. Every other setting and its default is defined, with an
+# explanation, in config.py. The node reads four_arm.local.yaml when it exists.
+adapters:
+  left_leader: "REPLACE_ME_LEFT_LEADER"
+  left_follower: "REPLACE_ME_LEFT_FOLLOWER"
+  right_leader: "REPLACE_ME_RIGHT_LEADER"
+  right_follower: "REPLACE_ME_RIGHT_FOLLOWER"

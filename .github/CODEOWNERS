@@ -1,0 +1,23 @@
+# Code owners by directory, following the owner roles in
+# skills/r2s2r-directory-conventions/SKILL.md, section 9.1.
+#
+# Template: create these teams in the inspatio organization, add their members, then uncomment.
+# The last matching pattern wins, so the catch-all line comes first.
+#
+# *                              @inspatio/r2s2r-integration
+# /src/r2s2r/real2sim/           @inspatio/r2s2r-world
+# /src/r2s2r/simulators/         @inspatio/r2s2r-data
+# /src/r2s2r/collect/            @inspatio/r2s2r-data
+# /src/r2s2r/tasks/              @inspatio/r2s2r-data
+# /src/r2s2r/tasks/registry.py   @inspatio/r2s2r-integration
+# /src/r2s2r/policies/           @inspatio/r2s2r-training
+# /src/r2s2r/train/              @inspatio/r2s2r-training
+# /src/r2s2r/deploy/             @inspatio/r2s2r-deployment
+# /stations/                     @inspatio/r2s2r-deployment
+# /docs/results/                 @inspatio/r2s2r-deployment
+#
+# The CI gates: changes need the integration owner (directory conventions, section 9.5).
+# /.github/                      @inspatio/r2s2r-integration
+# /.pre-commit-config.yaml       @inspatio/r2s2r-integration
+# /pyproject.toml                @inspatio/r2s2r-integration
+# /tools/repo_checks.py          @inspatio/r2s2r-integration

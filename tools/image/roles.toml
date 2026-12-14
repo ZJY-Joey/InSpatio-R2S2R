@@ -1,0 +1,96 @@
+# The station image installs only station. The remaining roles are native workstation recipes.
+# Additional dependency for the editable build in finish(), shared by all roles.
+editable_build_requires = ["editables>=0.3"]
+
+[roles.station]
+# The PiPER station: ROS 2 node and camera publisher, deploy runtime, calibration capture
+# through the node. As stations/piper_dual/setup_ros2_env.sh --with-cameras installs it.
+extras = ["runtime", "piper"]
+constraints = ["requirements/station.txt"]
+packages = ["pytest==9.2.0"]
+ros = true
+imports = ["rclpy", "sensor_msgs.msg", "cv2", "piper_sdk", "pyrealsense2"]
+forbid = ["torch"]
+tests = ["tests/unit/deploy", "tests/unit/hardware", "tests/unit/policies", "tests/unit/test_imports.py"]
+
+[roles.real2sim]
+# World assembly, calibration and the MuJoCo product checks on a native workstation.
+extras = ["dev", "real2sim", "piper", "capture", "mujoco"]
+constraints = ["requirements/dev.txt", "requirements/real2sim.txt"]
+env = { MUJOCO_GL = "osmesa" }
+imports = ["cv2", "av", "pyarrow", "scipy", "piper_sdk", "trimesh", "PIL", "mujoco"]
+forbid = ["torch"]
+min_versions = { cv2 = "4.14" }
+tests = ["tests/unit/real2sim", "tests/unit/cli", "tests/unit/hardware"]
+
+[roles.desktop]
+# The MuJoCo extra: code-policy harness and desktop quickstart, rendered in software.
+extras = ["mujoco"]
+constraints = ["requirements/desktop.txt"]
+packages = ["pytest==9.2.0"]
+env = { MUJOCO_GL = "osmesa" }
+imports = ["mujoco", "numpy", "scipy"]
+forbid = ["torch"]
+tests = ["tests/unit/code_policy", "tests/unit/real2sim/qc/test_product_motion.py"]
+
+[roles.isaacsim]
+# Reference host installer for Isaac Lab 3.0 and Isaac Sim 6.2 with collect dependencies.
+eula = "ACCEPT_NVIDIA_OMNIVERSE_EULA"
+packages = [
+  "isaaclab[isaacsim]==3.0.0",
+  "tinyobjloader==2.0.0rc13",
+  "pin>=3.0",
+  "imageio-ffmpeg>=0.5",
+  "pyarrow",
+  "pytest==9.2.0",
+  # The station clients that `r2s2r eval` drives in the simulation (versions of requirements/station.txt).
+  "msgpack==1.1.2",
+  "addict==2.4.0",
+]
+overrides = "tools/image/isaacsim-overrides.txt"
+# NVIDIA's index resets many parallel streams: four downloads at a time, as on the reference machine
+build_env = { UV_CONCURRENT_DOWNLOADS = "4", UV_HTTP_TIMEOUT = "600" }
+indexes = ["https://pypi.nvidia.com"]
+index_strategy = "unsafe-best-match"
+launcher = "isaaclab.sh"
+env = { ISAACLAB_SH = "{image}/bin/isaaclab.sh" }
+imports = ["isaacsim", "isaaclab", "pinocchio", "imageio_ffmpeg", "pyarrow", "r2s2r.datasets", "r2s2r.deploy.runtime.policy_client"]
+
+# Run a check when every required role is installed. Optional checks fail with --strict.
+
+[[checks]]
+name = "lint"
+role = "real2sim"
+needs = ["real2sim"]
+run = ["sh", "-c", "ruff check --no-cache . && ruff format --check --no-cache . && lint-imports --no-cache"]
+
+[[checks]]
+name = "numpy_abi"
+role = "station"
+needs = ["station"]
+run = ["python", "-c", "from r2s2r.deploy.station.station_check import check_numpy_abi; print(check_numpy_abi())"]
+
+[[checks]]
+name = "ros2_client"
+role = "station"
+needs = ["station"]
+run = ["python", "tests/unit/hardware/piper/ros2/manual/verify_ros2_capture.py"]
+
+[[checks]]
+name = "ros2_capture"
+role = "station"
+needs = ["station", "real2sim"]
+run = ["python", "tests/unit/hardware/piper/ros2/manual/verify_ros2_calibration.py", "capture", "{out}/calibration"]
+
+[[checks]]
+name = "ros2_solve"
+role = "real2sim"
+needs = ["station", "real2sim"]
+run = ["python", "tests/unit/hardware/piper/ros2/manual/verify_ros2_calibration.py", "solve", "{out}/calibration"]
+
+[[checks]]
+name = "isaacsim_headless"
+role = "isaacsim"
+needs = ["isaacsim"]
+optional = true
+run = ["python", "-c", "from isaacsim import SimulationApp; app = SimulationApp({'headless': True}); import omni.kit.app; print('kit', omni.kit.app.get_app().get_build_version()); app.close()"]

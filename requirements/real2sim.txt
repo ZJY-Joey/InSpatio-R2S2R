@@ -1,0 +1,16 @@
+# Role "real2sim": the parts of r2s2r.real2sim that run outside Isaac Sim (r2s2r world, and the
+# calibration solver of r2s2r piper), with the versions their tests were verified with.
+# Use together with the dev constraints:
+#   uv pip install -e ".[dev,real2sim,piper,capture,mujoco]" -c requirements/dev.txt -c requirements/real2sim.txt
+# LeRobot replay and ChArUco calibration tests
+av==12.3.0
+pyarrow==20.0.0
+opencv-python-headless==4.14.0.94
+# Product reconstruction and acceptance checks of r2s2r world: the trimesh and Pillow of the
+# station and CI, and CI's MuJoCo
+mujoco==4.1.0
+pillow==12.2.0
+trimesh==4.11.5
+# numpy and SciPy of the station and CI: the newest that run on Python 3.11 and 3.12 alike
+numpy==2.4.6
+scipy==1.17.1

@@ -1,0 +1,102 @@
+# InSpatio Sim2Real Policy Station — Open-Source Procedural Dual-Arm PickBin Demo Contract
+
+project:
+  name: "dual_arm_pickbin_demo"
+  description: >-
+    100% open-source procedural MuJoCo dual-arm tabletop PickBin reference task verifying
+    zero-privilege RGB-D + CIELAB perception (including ultra-flat 20 mm bars), OBB collision-free
+    grasp alignment, 2D crowded-bin empty-slot placement, zero-wait bimanual overlap concurrency,
+    and mid-transit moving-bin recovery across dev and sealed held-out regimes.
+  paradigm_preference: "classical_rgbd"
+
+robot:
+  name: "procedural_dual_6dof"
+  model_path: "assets/dual_arm_scene.xml"
+  arm_count: 2
+  sides: ["left", "right"]
+  dof_per_arm: 6
+  # Parked folded pose outside tabletop ROI [x, y, z, rx, ry, rz] (in degrees for generic schema; demo backend uses meters for x/y/z in park_pose_m)
+  park_rest_q_deg: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  park_poses:
+    left:  [-0.42, -0.32, 0.24, 0.0, 0.0, 0.0]
+    right: [ 0.42, -0.32, 0.24, 0.0, 0.0, 0.0]
+  max_joint_vel_rad_s: 0.45
+  max_reach_radius_m: 0.55
+  gripper:
+    min_opening_m: 0.012
+    max_opening_m: 0.098
+    jaw_tip_offset_from_flange_m: 0.068
+    jaw_z_delta_m: 0.0
+  base_poses_world_m:
+    left:  [-0.36, -0.36, 0.0]
+    right: [ 0.36, -0.36, 0.0]
+
+assets:
+  mesh_dir: "assets/meshes"
+  hollow_mesh_patterns: ["bin"]
+  min_outward_normal_frac: 0.75
+  containers:
+    - name: "bin_shallow"
+      outer_length_m: 0.260
+      outer_width_m: 0.180
+      height_m: 0.085
+      wall_thickness_m: 0.008
+      floor_thickness_m: 0.006
+  items:
+    ultra_flat_or_glossy: ["item_flat_bar"]
+    extra_tall: ["item_can"]
+    standard: ["item_carton", "item_long_box"]
+
+sensors:
+  cameras:
+    - role: "front"
+      resolution: [320, 240]
+      sensor_model: "RealSense_D435"
+  calibration_file: "assets/dual_arm_scene.xml"
+
+task:
+  workspace_roi:
+    x_m: [-0.40, 0.40]
+    y_m: [-0.28, 0.30]
+    table_nominal_z_m: 0.0
+  forbidden_behaviors:
+    - "Container tips over (tilt > 15 deg)"
+    - "Grasping the container or empty table after items are cleared"
+    - "Policy accessing privileged simulator ground truth"
+
+policy_io:
+  observation_interface: "rgbd_joints"
+  action_interface: "joint_target"
+  control_hz: 25.0
+  hold_action: "measured_joints"
+
+evaluation:
+  backend: "backend.py:DualArmPickBinDemoBackend"
+  max_episode_steps: 420
+  dev_regimes:
+    nominal_bimanual: [101, 102, 103]
+    flat_and_long_s2r: [201, 202, 203]
+    dynamic_bin_shift: [301, 302]
+  sealed_regimes:
+    nominal_bimanual: [9101, 9102, 9103]
+    flat_and_long_s2r: [9201, 9202, 9203]
+    dynamic_bin_shift: [9301, 9302]
+
+acceptance_criteria:
+  min_episode_pass_rate: 0.90
+  min_regime_pass_rate: 0.85
+  min_subgoal_rate: 0.95
+  required_safety_rate: 1.00
+  max_step_latency_ms: 40.0
+  regime_min_pass_rates:
+    dynamic_bin_shift: 1.00
+  metric_bounds:
+    overlap_steps:
+      min: 1.0
+
+hardware:
+  read_only_repos: []
+  transport: "hardware_mock_bridge.py:MockDualArmTransport"
+  station_command_hz: 100.0
+  require_check_only_before_execute: true
+  auto_execute_on_real_hardware: false

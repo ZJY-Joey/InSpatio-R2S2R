@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.venv-ros2
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Run outputs and caches: register artifacts in manifests/ instead
+/MUJOCO_LOG.TXT
+outputs/
+output/
+runs/
+logs/
+wandb/
+.cache/
+
+# Weights, datasets and media belong on Hugging Face / ModelScope
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.h5
+*.hdf5
+*.mp4
+!tests/fixtures/**
+# Recorded replay data is supplied outside the repository, including its metadata.
+/tests/fixtures/agilex_dataset/
+
+# Machine-local station files: data directory, tasks, tuning, model endpoints
+src/r2s2r/deploy/runtime/configs/01_deploy/*/*.local.py
+src/r2s2r/deploy/runtime/configs/02_collection/*.local.py
+src/r2s2r/deploy/runtime/configs/04_rl/*.local.py
+src/r2s2r/deploy/runtime/configs/piper/*.local.py
+src/r2s2r/deploy/runtime/configs/piper/models/*.local.py
+src/r2s2r/hardware/piper/ros2/*.local.yaml
+src/r2s2r/code_policy/assets/piper/config.yaml
+work_dirs/
+# Packages installed next to Isaac Lab's own by tools/collect/isaac.sh users
+.local-deps/
+
+# Robot meshes are fetched next to the URDFs; they are registered in manifests/, not committed
+src/r2s2r/deploy/robots/models/zoo/*/assets/**/meshes/
+# Reference descriptions are installed locally from manifests/reference_assets.sha256.
+/src/r2s2r/deploy/robots/models/zoo/*/assets/**/urdf/*.urdf*
+
+# Local assets and trial outputs can remain after the deployment example moves.
+/examples/02_real_robot_deployment/
+/examples/03_real_robot_deployment/
+
+# Never commit pickles, not even as fixtures (keep this block last)
+*.pkl
+*.pickle

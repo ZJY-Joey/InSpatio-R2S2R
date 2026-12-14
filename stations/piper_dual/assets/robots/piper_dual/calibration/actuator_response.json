@@ -1,0 +1,177 @@
+{
+  "date": "2026-11-19",
+  "mode": "CAN MOVE J position/velocity mode, speed 100%, 100 Hz streamed positions",
+  "physics_dt_s": 0.004,
+  "model": "Force-based implicit PD, velocity target zero, per-joint equivalent closed-loop damping",
+  "feedback_reference": "SDK joint positions; joint4/joint6 zeroed samples supplemented by high-speed motor position (0.001 rad), validated away from zero",
+  "ordinary_feedback_limit": "joint4/joint6 ordinary feedback is zeroed near zero while high-speed position reports motion up to about 0.4 degree; both supplemented-reference and ordinary-SDK validation RMS are recorded.",
+  "joint_order": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6"
+  ],
+  "usd_units": {
+    "angular_stiffness": "N*m/degree",
+    "angular_damping": "N*m*s/degree",
+    "angular_target": "degree",
+    "max_force": "N*m"
+  },
+  "runtime_units": {
+    "angular_stiffness": "N*m/radian",
+    "angular_damping": "N*m*s/radian",
+    "angular_target": "radian"
+  },
+  "sides": {
+    "right": {
+      "stiffness_usd": [
+        200.0,
+        170.0,
+        120.0,
+        80.0,
+        50.0,
+        20.0
+      ],
+      "damping_usd": [
+        8.013641715997084,
+        6.576236883256057,
+        4.969390885893973,
+        2.838230360700391,
+        2.106662729247232,
+        0.7870892792512951
+      ],
+      "previous_damping_usd": [
+        100.0,
+        60.0,
+        70.0,
+        24.0,
+        20.0,
+        10.0
+      ],
+      "max_force_Nm": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "effective_lag_s": [
+        0.04006820857998542,
+        0.03868374637209446,
+        0.04141159071578311,
+        0.03547787950875489,
+        0.04213325458494464,
+        0.039354463962564756
+      ],
+      "fit_rms_deg": [
+        0.0445512421239806,
+        0.04762785779633567,
+        0.04431320528162209,
+        0.04600514085479141,
+        0.054431421159083226,
+        0.04291392162142424
+      ]
+    },
+    "left": {
+      "stiffness_usd": [
+        200.0,
+        170.0,
+        120.0,
+        80.0,
+        50.0,
+        20.0
+      ],
+      "damping_usd": [
+        8.94392054937639,
+        7.091809290084357,
+        5.180896748189006,
+        2.998294938634949,
+        2.2683014716199006,
+        0.8183498769942122
+      ],
+      "previous_damping_usd": [
+        100.0,
+        60.0,
+        70.0,
+        24.0,
+        20.0,
+        10.0
+      ],
+      "max_force_Nm": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "effective_lag_s": [
+        0.04471960274688195,
+        0.041716525235790336,
+        0.04317413956824171,
+        0.03747868673293686,
+        0.045366029432398015,
+        0.040917493849710614
+      ],
+      "fit_rms_deg": [
+        0.04329267382495929,
+        0.04858697112360461,
+        0.04555345020368847,
+        0.04510683285254656,
+        0.05455830892692576,
+        0.04739899297422547
+      ]
+    }
+  },
+  "identified_parameters": [
+    "equivalent joint drive damping, with inherited stiffness held fixed"
+  ],
+  "unidentified_parameters": [
+    "physical mass/inertia",
+    "motor torque limits",
+    "joint Coulomb/viscous friction",
+    "backlash",
+    "speed/acceleration/jerk saturation",
+    "gripper/contact dynamics"
+  ],
+  "applicable_range": {
+    "references_deg": [
+      [
+        0,
+        12,
+        -18,
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        22,
+        -25,
+        0,
+        32,
+        0
+      ]
+    ],
+    "single_joint_amplitudes_deg": [
+      2.5,
+      3,
+      3,
+      4,
+      3.5,
+      4
+    ],
+    "max_tested_target_speed_deg_s": 9.3,
+    "payload": "existing bracket, D435 and gripper; no held object"
+  },
+  "implementation": "Gains are authored in the simulated robot. The timestep here records the identification setup.",
+  "limitations": [
+    "This is a closed-loop response fit for the tested mode and range, not a unique motor or rigid-body parameter identification.",
+    "Equivalent damping absorbs command processing and unseparated actuator/feedback dynamics; it is not measured mechanical friction.",
+    "Changing command mode, publish frequency, speed percentage, payload or operating speed requires validation.",
+    "No contact or gripper-force identification is included."
+  ]
+}
