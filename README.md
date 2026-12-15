@@ -5,10 +5,10 @@
 <p align="center">
   <a href="https://r2s2r.inspatio.com"><img src="https://img.shields.io/badge/Project%20Page-146C94" alt="Project page"></a>
   <a href="https://github.com/inspatio/InSpatio-R2S2R"><img src="https://img.shields.io/badge/GitHub-24292F?logo=github&amp;logoColor=white" alt="GitHub"></a>
+  <a href="https://arxiv.org/abs/2612.21930"><img src="https://img.shields.io/badge/arXiv-2612.21930-B31B1B?labelColor=24292f" alt="arXiv:2612.21930"></a>
   <a href="docs/InSpatio-R2S2R.pdf"><img src="https://img.shields.io/badge/Technical%20Report-PDF-B31B1B?labelColor=24292f" alt="Technical report (PDF)"></a>
   <a href="https://huggingface.co/datasets/inspatio/R2S2R"><img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?logo=huggingface&amp;logoColor=222222" alt="Hugging Face"></a>
   <a href="https://www.modelscope.cn/datasets/InSpatio/R2S2R"><img src="https://img.shields.io/badge/ModelScope-4363D8" alt="ModelScope"></a>
-  <img src="https://img.shields.io/badge/arXiv-Coming%20soon-6B7280?labelColor=B31B1B" alt="arXiv preprint coming soon">
 </p>
 
 <p align="center">
@@ -163,7 +163,7 @@ These directions build on [Section 5.2 of the technical report](docs/InSpatio-R2
 
 If you use InSpatio-R2S2R in your research, please cite the [technical report (PDF)](docs/InSpatio-R2S2R.pdf). See [`CITATION.cff`](CITATION.cff) for citation metadata.
 
-> InSpatio Team. *InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation.* Technical report, 2026.
+> InSpatio Team. *InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation.* [arXiv:2612.21930](https://arxiv.org/abs/2612.21930), 2026.
 
 ## Contributors
 
