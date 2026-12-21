@@ -33,6 +33,8 @@ Checks that a world looks right and moves right before anyone uses it. The check
 
 ## Status
 
+[Static projections](static_projection.py) compare held-out grid pixels, frozen camera poses and the authored USD frusta. See the [input and output conventions](../README.md#single-arm-ur-snapshot).
+
 For product-level checks, see [Reconstruct and qualify tabletop products](product_harness.md). These checks do not establish whole-workcell projection or collision acceptance.
 
 Replay uses `replay.py` (the recorded commands in the world's physics, in Isaac Sim; writes a trace), `reference.py` (the real final state from one front-camera frame), `audit.py` (the trace against the recording: holds, lifts, the final stack, tracking; thresholds from the task file; the robustness matrix), `compare.py` (real against rendered: the single-frame check, with the robots' pixels reported on their own, and the whole-episode video with metrics), `isaac_process.py` (runs a job in Isaac Sim's Python, headless, with time limits, one retry and no start next to another GPU job).

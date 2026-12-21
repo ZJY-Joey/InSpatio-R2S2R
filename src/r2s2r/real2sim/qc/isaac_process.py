@@ -31,6 +31,7 @@ class IsaacJobError(OSError):
 
 
 TASKS = {
+    "static_preview": "r2s2r.real2sim.qc.static_projection:render",
     "reconstruction_engineer": "r2s2r.real2sim.qc.reconstruction_engineering:engineer",
     "reconstruction_local": "r2s2r.real2sim.qc.reconstruction_motion:local",
     "reconstruction_impact": "r2s2r.real2sim.qc.reconstruction_motion:impact",
@@ -52,6 +53,7 @@ TASKS = {
     "render": "r2s2r.real2sim.qc.compare:render",
 }
 NEEDS_APP = {
+    "static_preview",
     "reconstruction_engineer",
     "reconstruction_local",
     "reconstruction_impact",

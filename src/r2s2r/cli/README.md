@@ -32,7 +32,7 @@ One entry point for every module's commands.
 | Stage | Command | Module here | Hands off to (imported lazily) |
 |---|---|---|---|
 | ① Real2Sim | `r2s2r piper plan\|check\|home\|board\|print-boards\|printed-boards\|run\|observe\|solve\|export-collect` | `piper.py` | `r2s2r.real2sim`, `r2s2r.hardware` |
-| ① Real2Sim | `r2s2r world robot\|object\|station\|register\|compose\|replay\|audit\|compare\|export\|run` | `world.py` | `r2s2r.real2sim` |
+| ① Real2Sim | `r2s2r world ur-snapshot\|robot\|object\|station\|register\|compose\|replay\|audit\|compare\|export\|run` | `world.py` | `r2s2r.real2sim` |
 | ① Real2Sim | `r2s2r assets fetch\|verify\|convert` | `assets.py` | [Object package importer](../../../manifests/README.md#object-packages) |
 | ① Real2Sim | `r2s2r world reconstruct` | `reconstruction.py` | [Single-asset authoring and engineering review](../../../docs/asset_reconstruction.md) |
 | ② Collect | `r2s2r collect plan\|physics\|render\|finalize\|status\|clean` | `collect.py` | `r2s2r.tasks.registry` → `r2s2r.collect.pipeline` |

@@ -293,6 +293,24 @@ def table_texture(
     return cv2.warpPerspective(image, homography, (width, height), borderMode=cv2.BORDER_REPLICATE)
 
 
+def author_camera(stage, path: str, view: dict):
+    """Author an optical camera with its full pinhole intrinsics and parent-relative pose."""
+    from pxr import Gf, UsdGeom
+
+    camera = UsdGeom.Camera.Define(stage, path)
+    (fx, _, cx), (_, fy, cy) = view["K"][0], view["K"][1]
+    (width, height), focal = view["size"], 18.0
+    camera.CreateFocalLengthAttr(focal)
+    camera.CreateHorizontalApertureAttr(width * focal / fx)
+    camera.CreateVerticalApertureAttr(height * focal / fy)
+    camera.CreateHorizontalApertureOffsetAttr((width / 2 - cx) * focal / fx)
+    camera.CreateVerticalApertureOffsetAttr((cy - height / 2) * focal / fy)
+    camera.CreateClippingRangeAttr(Gf.Vec2f(0.02, 20.0))
+    pose = np.array(view["pose"], float) @ OPTICAL_TO_USD
+    camera.MakeMatrixXform().Set(Gf.Matrix4d(*pose.T.ravel()))
+    return camera
+
+
 def author(station: str) -> dict:
     """Write ``station.usda`` next to a station record and note the prims it made in the record.
     Runs where OpenUSD's Python is available (Isaac Sim's Python)."""
@@ -465,16 +483,7 @@ def author(station: str) -> dict:
     # Cameras: the factory intrinsics at the calibrated poses.
     for key, view in record["cameras"].items():
         parent = "/World/Cameras" if view["arm"] is None else prims["robots"][view["arm"]]["wrist"]
-        camera = UsdGeom.Camera.Define(stage, f"{parent}/{key}")
-        (fx, _, cx), (_, fy, cy) = view["K"][0], view["K"][1]
-        (width, height), focal = view["size"], 18.0
-        camera.CreateFocalLengthAttr(focal)
-        camera.CreateHorizontalApertureAttr(width * focal / fx)
-        camera.CreateVerticalApertureAttr(height * focal / fy)
-        camera.CreateHorizontalApertureOffsetAttr((width / 2 - cx) * focal / fx)
-        camera.CreateVerticalApertureOffsetAttr((cy - height / 2) * focal / fy)
-        camera.CreateClippingRangeAttr(Gf.Vec2f(0.02, 20.0))
-        matrix(camera.GetPrim(), np.array(view["pose"], float) @ OPTICAL_TO_USD)
+        author_camera(stage, f"{parent}/{key}", view)
         prims["cameras"][key] = f"{parent}/{key}"
     # Table: a slab whose top is the calibrated plane; friction is a prior.
     table = record["table"]

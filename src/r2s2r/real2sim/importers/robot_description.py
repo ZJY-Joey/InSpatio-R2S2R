@@ -244,6 +244,23 @@ class Description:
             )
         return self.path.parent / filename.removeprefix("file://")
 
+    def visual_meshes(self, link: str):
+        """Yield each visual mesh in link coordinates for a static inspection."""
+        import trimesh
+
+        for visual in self.links[link].findall("visual"):
+            ref = visual.find("geometry/mesh")
+            if ref is None:
+                raise ValueError(f"{link}: static preview requires mesh visuals")
+            scene = trimesh.load_scene(self._resolve(ref.get("filename")))
+            scale = np.diag([*map(float, ref.get("scale", "1 1 1").split()), 1])
+            origin = _frame(visual.find("origin")) @ scale
+            for node in scene.graph.nodes_geometry:
+                local, key = scene.graph[node]
+                mesh = scene.geometry[key].copy()
+                mesh.apply_transform(origin @ local)
+                yield mesh
+
     def collision_triangles(self, link: str) -> np.ndarray:
         """The link's collision geometry as triangles (M, 3, 3) in the link frame (STL meshes and
         boxes)."""

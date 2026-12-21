@@ -59,6 +59,14 @@ def add_parser(commands) -> None:
     sub = parser.add_subparsers(dest="world_command", required=True)
     reconstruction.add_parser(sub)
 
+    preview = sub.add_parser(
+        "ur-snapshot", help="check a static single-arm UR handoff and build provisional USD views"
+    )
+    for key in ("handoff", "urdf", "handeye", "layout", "out"):
+        preview.add_argument(f"--{key}", type=Path, required=True)
+    _isaac_options(preview)
+    preview.set_defaults(handler=_ur_snapshot)
+
     phone = sub.add_parser(
         "photo-fit", help="fit a station and products from annotated photographs"
     )
@@ -290,6 +298,23 @@ def add_parser(commands) -> None:
     run.add_argument("job", type=Path)
     _isaac_options(run)
     run.set_defaults(handler=_run)
+
+
+def _ur_snapshot(args) -> dict:
+    from r2s2r.real2sim.assembly import static_station
+    from r2s2r.real2sim.calibration import ur_snapshot
+    from r2s2r.real2sim.qc import static_projection
+    from r2s2r.real2sim.qc.isaac_process import write_job
+
+    out = args.out.resolve() / "provisional"
+    if out.is_relative_to(args.handoff.resolve()):
+        raise ValueError("Choose an output directory outside the input handoff")
+    ur_snapshot.register(args.handoff, args.urdf, args.handeye, out)
+    static_station.build(out, args.urdf, args.layout)
+    job = write_job(out / "render.json", "static_preview", {})
+    result = _isaac(args, job)
+    metrics = static_projection.check(args.handoff, out, rendered=not args.prepare_only)
+    return {"status": metrics["status"], "output": str(out), "frames": metrics["frames"], **result}
 
 
 def _photo_inspect(args) -> dict:
