@@ -103,6 +103,7 @@ See the [runtime overview](docs/architecture.md#runtime-workflow) and the [setup
 
 - **World building** (Python 3.12) — Run `uv pip install -e ".[real2sim,mujoco]" -c requirements/real2sim.txt`.
 - **Collection** (Python 3.12) — Set up Isaac Sim 6.2 and Isaac Lab 3.0 with the [collection guide](docs/collect/README.md#first-collection-run).
+- **UR10e insertion** (standalone Isaac Sim 5.1) — Use the [simulation pilot workflow](src/r2s2r/tasks/ur10e_insertion/README.md#run-a-pilot) with a prepared external station.
 - **Training and serving** (Python 3.10) — Use the [StarVLA environment](src/r2s2r/train/starvla/README.md).
 - **Robot deployment** (Python 3.12) — Follow the [PiPER station setup](stations/piper_dual/setup.md) and [safety requirements](.github/SECURITY.md#safety-boundaries-for-real-robots) for supervised deployment with ROS 2 Jazzy.
 

@@ -111,7 +111,8 @@ InSpatio-R2S2R/
 │   │   └── station/                  station startup and checks
 │   ├── tasks/                        [V1.0]    layer 5: one package per task family
 │   │   ├── registry.py               [V1.0]    registered names → Isaac Lab configuration classes
-│   │   └── pick_place_basket/        [V1.0]    single-object pick-and-place into a basket
+│   │   ├── pick_place_basket/        [V1.0]    single-object pick-and-place into a basket
+│   │   └── ur10e_insertion/          [pilot]   standalone Isaac Sim 5.1 insertion and audit
 │   ├── eval/                         [V1.0]    layer 5, above tasks: closed-loop policy evaluation in the collection simulation
 │   │   ├── policies/                 [V1.0]    policy adapters (station client of a policy server)
 │   │   └── configs/                  [V1.0]    model config templates (resource folder)
@@ -171,6 +172,7 @@ InSpatio-R2S2R/
 | A code-policy task (contract, backend, policy) | The user's own task directory, outside this repository (`r2s2r code-policy init`) | Only the quickstart example, the PiPER station example (`examples/02_piper_workcell/code_policy_piper_retail/`) and a test fixture live in the repository |
 | Closed-loop evaluation of a served policy in the collection simulation (runner, policy adapter, model config, experiment record) | `src/r2s2r/eval/` | Layer 5 above `tasks`; reuses the task and `r2s2r.collect.pipeline`, reaches the policy through the station client of `r2s2r.deploy.runtime`. Diagnosis code: nowhere yet, ask first |
 | A model config for `r2s2r eval` | A template in `src/r2s2r/eval/configs/`; configs naming local packages or datasets stay outside the repository | Portable placeholders only (`<PACKAGE_DIR>`) |
+| UR10e insertion pilot | `src/r2s2r/tasks/ur10e_insertion/` | See the [separate simulation workflow](../../src/r2s2r/tasks/ur10e_insertion/README.md). Keep station inputs outside the checkout. |
 | A new task family | `src/r2s2r/tasks/<task_id>/` | Follow the [task guide](../../src/r2s2r/tasks/README.md#add-a-task-or-variant) and §8 |
 | A variant of a task | A configuration class in the family’s `task_cfg.py` | Give it a unique registered name |
 | The task registry or other task-to-engine wiring | `src/r2s2r/tasks/` or `src/r2s2r/cli/` | Layer 5 only |
@@ -196,7 +198,7 @@ InSpatio-R2S2R/
 Ask in order. The first "yes" decides.
 
 1. Is it a dataset, weights, a world package, a video, a mesh or texture pack, or another large binary? → Store it outside Git and register it in `manifests/`. Use the shared dataset mirrors for object packages and LeRobot trajectories (`8).
-2. Is it specific to one task family? → `src/r2s2r/tasks/<task_id>/`. Keep variants in the same package.
+2. Is it specific to one task family? → `src/r2s2r/tasks/<task_id>/`. Keep variants in the same package. The UR10e pilot keeps its standalone Isaac Sim 5.1 worker and expert together in that family.
 3. Does it connect tasks to engines (registry)? → `src/r2s2r/tasks/` or `src/r2s2r/cli/`. Does it run a policy closed-loop in a collection task to measure it? → `src/r2s2r/eval/`.
 4. Is it about one robot model or one station? Driver code → `src/r2s2r/hardware/<robot>/`. Robot models (URDF, kinematics) → `src/r2s2r/deploy/robots/models/zoo/<robot>/`. Calibration results, BOM → `stations/<station>/`.
 5. Does it run on the station PC during deployment or calibration capture? → `src/r2s2r/deploy/runtime/` (UI: `src/r2s2r/deploy/ui/`). No torch.

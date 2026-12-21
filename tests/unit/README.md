@@ -11,6 +11,7 @@ Checks that run on any CPU machine.
 - `test_imports.py`: every module imports without heavy dependencies.
 - `test_upstreams.py`: `tools/upstreams.py` against local Git repositories, and the pinned upstreams with their patches.
 - `deploy/test_station_purity.py`: station modules import without torch, `r2s2r.policies` or `r2s2r.serve`.
+- [UR10e insertion](tasks/ur10e_insertion/README.md) checks placement, contact motion, seating and dataset metadata with synthetic inputs.
 - Contract round trips.
 - Safety guards: admission, limits, watchdog.
 - `code_policy/`: the code-policy harness: contract, evaluation, gate, freeze, hardware worker and the PiPER transport against a fake bridge.

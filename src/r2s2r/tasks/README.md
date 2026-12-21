@@ -1,12 +1,14 @@
 # `src/r2s2r/tasks/`
 
-Isaac Lab task families and their registered configurations.
+Isaac Lab task families and the standalone UR10e insertion pilot.
 
 - **Module:** Tasks, layer 5
 
 ## Purpose
 
 Keep each task family in one package. A family can expose several named configurations. For example, [`pick_place_basket/`](pick_place_basket/README.md#task-configs) provides both `pick_place_basket_train` and `pick_place_basket_eval_object_ood`. Pass the registered name to `r2s2r collect plan --task`.
+
+The [UR10e insertion pilot](ur10e_insertion/README.md) has a separate Isaac Sim 5.1 entry point. It consumes a prepared USD station and does not register an Isaac Lab task.
 
 ## Put here
 
